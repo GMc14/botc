@@ -13,9 +13,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // Upstream ships plain, _g (good) and _e (evil) icons, not every one for every character:
-// try the team's own alignment first, then the others.
+// try the team's own alignment first, then the others. Fabled and Loric have no alignment, only a plain icon.
+const PLAIN_ONLY = new Set(['fabled', 'loric']);
 function iconUrls(r) {
-  const order = EVIL.has(r.team) ? ['_e', '', '_g'] : ['_g', '', '_e'];
+  const order = PLAIN_ONLY.has(r.team) ? [''] : EVIL.has(r.team) ? ['_e', '', '_g'] : ['_g', '', '_e'];
   return order.map(s => `${BASE}/characters/${r.edition}/${r.id}${s}.webp`);
 }
 function iconImg(r, size) {

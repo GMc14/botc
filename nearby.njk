@@ -173,7 +173,7 @@ favicon: "/games/botc/favicon.svg"
 	function icon(id, cls = 'icon') {
 		const c = lib?.chars[id];
 		if (!c) return '';
-		const order = R.EVIL.has(c.team) ? ['_e', '', '_g'] : ['_g', '', '_e'];
+		const order = c.team === 'fabled' || c.team === 'loric' ? [''] : R.EVIL.has(c.team) ? ['_e', '', '_g'] : ['_g', '', '_e']; // Fabled and Loric ship a plain icon only
 		const urls = order.map(s => `/games/botc/resources/characters/${c.edition}/${c.id}${s}.webp`);
 		return `<img class="${cls}" alt="" src="${urls[0]}" data-next="${urls.slice(1).join(' ')}" onerror="const n=(this.dataset.next||'').split(' ').filter(Boolean);if(n.length){this.dataset.next=n.slice(1).join(' ');this.src=n[0];}">`;
 	}
