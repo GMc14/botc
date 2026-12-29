@@ -12,17 +12,19 @@ The player who does the catching is the **Understudy**, a new Outsider who has a
 - **To claim a character, a player takes that character's token.** In the app this means tapping it, and it shows next to their name for everyone to see.
 - A claim is always **public**. What players say in private chats never counts as a claim.
 - Nobody has to hold a token. A player can put theirs down, or take a different one, at any time during the day. Every take and put-down goes in the public log.
-- Two players can hold the same character's token at once.
+- **Each character has one token.** Taking a token someone else holds is a counterclaim: it moves to the new claimant, and the log keeps both claims.
 
 ### Madness means claiming publicly that day
 | Source | The mad player must | If they don't |
 |---|---|---|
-| **Cerenovus** (mad as C) | be holding C's token at the end of the day | they die at dusk |
+| **Cerenovus** (mad as C) | take C's token at some point that day, then take no other token for the rest of the day | they die at dusk |
 | **Mutant** | never take an Outsider token | they are executed at once, and the day ends |
 | **Harpy** (mad that Y is evil) | put an "evil" marker on Y's seat that day, and keep it there until the end of the day | they and Y both die at dusk |
-| **Pixie** (mad as P) | be holding P's token when P dies | they don't gain P's ability |
+| **Pixie** (mad as P) | have taken P's token, and taken no other token since, when P dies | they don't gain P's ability |
 
-These checks are mechanical: either the token or marker is there or it isn't.
+These checks are mechanical, read straight from the claim log.
+
+**Counterclaims don't hurt the mad player.** If someone takes C's token from them, they have still claimed C. The only thing they must not do is take a different token afterwards.
 
 Claiming isn't enough to be safe. A mad player who claims unconvincingly can still be caught by the Understudy that night and die.
 
@@ -38,7 +40,7 @@ Claiming isn't enough to be safe. A mad player who claims unconvincingly can sti
   - **Cerenovus:** the player chosen the night before, made mad about a character for that day, who claimed it and survived dusk.
   - **Harpy:** the first player, made mad that the second is evil for that day, who marked them and survived dusk.
   - **Mutant:** sober and healthy, and so always mad about not being an Outsider.
-  - **Pixie:** holding P's token at the end of the day.
+  - **Pixie:** has taken P's token and taken no other since.
 - **A wrong guess** costs nothing. Nobody dies, and the Understudy can guess again the next night. Their only clue that it failed is that their character stayed the same.
 - **The guess is secret.** The death it causes looks like any other night death, so the town can't tell an Understudy kill from a Demon kill.
 
@@ -99,7 +101,7 @@ With these two, everyone already knows who is mad: the spokesperson is chosen in
 > If a player is mad as a fresh character during their nomination, they might not die if executed today.
 
 **A fresh claim**
-- A nominee is "mad as a fresh character" if, while their nomination is open, they take a token they have never held before in this game (the claim log shows this). They must still be holding it when the vote ends.
+- A nominee is "mad as a fresh character" if, while their nomination is open, they take a token they have never held before in this game (the claim log shows this). They must not take any other token before the vote ends. A counterclaim that takes the token from them doesn't matter.
 
 **Surviving the execution**
 - A nominee who made a fresh claim and is executed that day **does not die** if that character is:
