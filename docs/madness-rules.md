@@ -27,6 +27,8 @@ The player who does the catching is the **Understudy**, a new Outsider who has a
 2. The Understudy becomes that player's character **and alignment**. Catching a mad Minion makes the Understudy an evil Minion. The Understudy learns their new character and alignment, the way a Pit-Hag change works.
 3. The Understudy's lose condition is satisfied for good. From then on they win or lose with their new team.
 4. Any ability "when you die" on the mad player's character triggers as normal.
+5. **Catching a mad Demon** makes the Understudy the Demon. The old Demon's player dies, but the game goes on, because a Demon is still alive (as with the Scarlet Woman).
+6. **What the evil team learns:** nothing. The Demon and Minions are not told who the Understudy has become, unless the new character's own ability says they learn it.
 
 ### The lose condition
 - An Understudy who never guesses correctly, and never escapes (below), **loses**, even if good wins. This is a personal result, like the Politician's.
@@ -73,6 +75,4 @@ The Cerenovus, Harpy and Mutant abilities stay as written, except that the Story
 ---
 
 ## Open points
-- **Mad Demon** (for example through the Harpy): catching them would make the Understudy the Demon, and the game would go on. Allowed as written; check this in playtests.
-- **The Understudy turned evil:** do the Demon and Minions learn who they are? The current rule says no.
 - **Bigwig and Ventriloquist** (Loric madness) are not covered yet.
