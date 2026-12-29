@@ -19,7 +19,7 @@ The player who does the catching is the **Understudy**, a new Outsider who has a
 |---|---|---|
 | **Cerenovus** (mad as C) | be holding C's token at the end of the day | they die at dusk |
 | **Mutant** | never take an Outsider token | they are executed at once, and the day ends |
-| **Harpy** (mad that Y is evil) | put an "evil" marker on Y's seat that day, and keep it there until the end of the day | they die at dusk, and Y might too (Harpy: both die) |
+| **Harpy** (mad that Y is evil) | put an "evil" marker on Y's seat that day, and keep it there until the end of the day | they and Y both die at dusk |
 | **Pixie** (mad as P) | be holding P's token when P dies | they don't gain P's ability |
 
 These checks are mechanical: either the token or marker is there or it isn't.
