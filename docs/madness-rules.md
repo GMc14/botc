@@ -63,6 +63,38 @@ The timing depends only on the dead Minion, never on what other madness is in pl
 
 ---
 
+## Loric madness: Bigwig and Ventriloquist
+With these two, everyone already knows who is mad: the spokesperson is chosen in public, and the fresh claim is made in public. An Understudy would always guess right, so these two use other checks instead.
+
+### Bigwig
+> Each nominee chooses a player: until voting, only they may speak & they are mad the nominee is good or they might die.
+
+- The nominee publicly chooses a spokesperson, who may be the nominee. Until the vote, only the spokesperson may speak.
+- **The vote is the judge.** If the vote reaches the execution threshold (at least half the living players, counted before anyone dies), the spokesperson failed to convince the table and **dies at once**. This holds even if a tie means the nominee isn't about to die.
+- If the vote falls short, the spokesperson lives.
+- Nobody rules on what the spokesperson said. What they say is up to them; the stakes do the work.
+- The Understudy can't choose the spokesperson: Bigwig madness doesn't count as "mad today".
+
+### Ventriloquist
+> If a player is mad as a fresh character during their nomination, they might not die if executed today.
+
+**Declarations at nomination**
+- When a player is nominated, they may publicly declare a character on the script, or declare nothing.
+- The app keeps every player's declarations for the whole game. This is the only record of claims, and it holds only what players declared at their own nominations.
+- A declaration is **fresh** if that player has never declared that character before.
+
+**Surviving the execution**
+- A nominee who made a fresh declaration and is executed that day **does not die** if the declared character is:
+  - not in play; and
+  - not one of the Demon's three bluffs.
+- Otherwise they die as normal.
+- A survival tells the table that the declared character is neither in play nor a Demon bluff. That hidden-state hint is deliberate.
+
+**No claim record outside this**
+- Players are never made to claim, and nobody dies for not claiming. Cerenovus, Harpy, Mutant and Pixie madness is enforced only by the Understudy naming the right player, and that doesn't depend on what anyone claimed.
+
+---
+
 ## How it replaces the Storyteller's judgement
 | Normally | Here |
 |---|---|
@@ -75,4 +107,4 @@ The Cerenovus, Harpy and Mutant abilities stay as written, except that the Story
 ---
 
 ## Open points
-- **Bigwig and Ventriloquist** (Loric madness) are not covered yet.
+- None right now.
