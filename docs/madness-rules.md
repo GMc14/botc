@@ -32,23 +32,25 @@ The player who does the catching is the **Understudy**, a new Outsider who has a
 - An Understudy who never guesses correctly, and never escapes (below), **loses**, even if good wins. This is a personal result, like the Politician's.
 - That is what makes the Understudy want to expose a mad teammate. Their own win needs it.
 
-### Escape: naming the dead Cerenovus
-When the Cerenovus dies, its madness stops, and the Understudy may have nobody left to catch. They get one chance to lift their curse:
+### Escape: naming a dead Cerenovus or Harpy
+When the Cerenovus or Harpy dies, its madness stops, and the Understudy may have nobody left to catch. Each of them gives the Understudy one chance to lift their curse:
 
-- The chance opens after **the first day with no Cerenovus madness** following the Cerenovus's death. Other madness (a Mutant, a Pixie) doesn't count and doesn't delay it.
-- For that one night, the **dead Cerenovus counts as mad**, for the Understudy's choice only.
-- If the Understudy chooses the Cerenovus's player that night:
+- The chance opens after **the first day with none of that Minion's madness** following its death. Other madness (a Mutant, a Pixie, the other Minion) doesn't count and doesn't delay it.
+- For that one night, **the dead Minion counts as mad**, for the Understudy's choice only.
+- If the Understudy chooses that Minion's player that night:
   - their lose condition is lifted;
   - they become a **plain good player**, with no ability and no lose condition, and win or lose with good;
-  - nobody dies, because the Cerenovus is already dead.
-- If they choose anyone else that night, the choice works as usual: a player who was mad that day still counts. Then the chance is gone.
-- If the Understudy is drunk or poisoned that night, the chance is lost.
+  - nobody dies, because the Minion is already dead.
+- If they choose anyone else that night, the choice works as usual: a player who was mad that day still counts. Then that chance is gone.
+- If the Understudy is drunk or poisoned that night, that chance is lost.
 
-Example: the Cerenovus is executed on day 3. On night 3 the Understudy can still catch the player who was mad on day 3. Day 4 has no Cerenovus madness, so on night 4 the Understudy may name the Cerenovus's player.
+Example: the Cerenovus is executed on day 3. On night 3 the Understudy can still catch the player who was mad on day 3. Day 4 has no Cerenovus madness, so on night 4 the Understudy may name the Cerenovus's player. A Harpy works the same way.
 
-A Mutant or Pixie who is still mad doesn't change the timing. On the escape night the Understudy has a choice: name the Cerenovus's player and become a plain good player, or try to catch the Mutant or Pixie and take their character. Either way they make one choice. If they miss the escape, the Mutant and Pixie stay catchable on later nights.
+**Both in play:** each death opens its own window. If both windows fall on the same night, naming either dead Minion lifts the curse.
 
-The timing depends only on the Cerenovus, never on whether other madness is in play, so it tells the Understudy nothing about a Mutant or Pixie.
+**Other madness still going:** a Mutant or Pixie who is still mad, or the other Minion if still alive, doesn't change the timing. On the escape night the Understudy has a choice: name the dead Minion and become a plain good player, or try to catch someone else who is mad and take their character. Either way they make one choice. If they miss the escape, any madness that's still going stays catchable on later nights.
+
+The timing depends only on the dead Minion, never on what other madness is in play, so the window reveals nothing else to the Understudy.
 
 ### Setup
 - The Understudy can be in play only when a madness source is in play: Cerenovus, Harpy, Mutant or Pixie.
@@ -72,6 +74,5 @@ The Cerenovus, Harpy and Mutant abilities stay as written, except that the Story
 
 ## Open points
 - **Mad Demon** (for example through the Harpy): catching them would make the Understudy the Demon, and the game would go on. Allowed as written; check this in playtests.
-- **Harpy dies:** should a dead Harpy give the same escape as a dead Cerenovus?
 - **The Understudy turned evil:** do the Demon and Minions learn who they are? The current rule says no.
 - **Bigwig and Ventriloquist** (Loric madness) are not covered yet.
