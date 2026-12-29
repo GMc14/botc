@@ -30,6 +30,10 @@
 .dg-stat span { color: #6b5e52; font-size: .9rem; }
 .dg-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 
+.dg-hide { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 8px; cursor: pointer; }
+.dg-hide input { width: 18px; height: 18px; margin: 0; accent-color: var(--botc-ink); cursor: pointer; }
+.dg-hide-empty .dg-empty { display: none; }
+
 .dg-kind { font-size: .78rem; padding: 2px 8px; border-radius: 999px; background: #e9dfcb; color: var(--botc-ink); white-space: nowrap; }
 .dg-k-malfunction { background: #f2d9d3; }
 .dg-k-registration { background: #e3d6ef; }

@@ -21,6 +21,23 @@ const STATUS = {
   missing: ['Not catalogued', 'This character has no catalogue entry yet.'],
 };
 
+// "Hide characters with nothing to decide": '1' or absent. localStorage is the cache; the site's
+// /scripts/account-sync.js keeps registered keys on the signed-in account.
+const HIDE_KEY = 'gmc14.botc.hideUndecided';
+(window.gmc14Sync = window.gmc14Sync || []).push(HIDE_KEY);
+let hideEmpty = false;
+const readHide = () => { try { hideEmpty = localStorage.getItem(HIDE_KEY) === '1'; } catch { /* private mode: this visit only */ } };
+function applyHide() {
+  $('dg-panel').classList.toggle('dg-hide-empty', hideEmpty);
+  const box = $('dg-hide');
+  if (box) box.checked = hideEmpty;
+}
+function setHide(on) {
+  hideEmpty = on;
+  try { if (on) localStorage.setItem(HIDE_KEY, '1'); else localStorage.removeItem(HIDE_KEY); } catch { /* private mode */ }
+  applyHide();
+}
+
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -117,12 +134,27 @@ function point(p) {
   return box;
 }
 
+// Catalogued, with no decision points: what the hide toggle hides
+const undecided = id => !!entries[id] && !entries[id].points?.length;
+
+function hideToggle(n) {
+  const label = el('label', 'dg-hide');
+  label.title = `${n} character${n > 1 ? 's' : ''} on this script never need${n > 1 ? '' : 's'} a Storyteller's decision`;
+  const box = el('input');
+  box.type = 'checkbox';
+  box.id = 'dg-hide';
+  box.addEventListener('change', () => setHide(box.checked));
+  label.append(box, el('span', null, `Hide characters with nothing to decide (${n})`));
+  return label;
+}
+
 function character(id) {
   const r = roles[id] || { id, name: id, team: 'townsfolk' };
   const e = entries[id];
   const status = e ? e.status || 'automated' : 'missing';
   const card = el('article', `dg-char dg-s-${status}`);
   card.id = `dg-c-${id}`;
+  if (undecided(id)) card.classList.add('dg-empty');
   const head = el('header', 'dg-char-head');
   head.append(icon(r, 56));
   const who = el('div', 'dg-who');
@@ -209,11 +241,14 @@ function show(s) {
     const list = ids.filter(id => (roles[id]?.team || entries[id]?.team) === team);
     if (!list.length) continue;
     const sec = el('section', `dg-team dg-t-${team}`);
+    if (list.every(undecided)) sec.classList.add('dg-empty');
     sec.append(el('h3', null, `${label} (${list.length})`));
     list.forEach(id => sec.append(character(id)));
     body.append(sec);
   }
-  panel.replaceChildren(head, stats, kindRow, body);
+  const empty = ids.filter(undecided).length;
+  panel.replaceChildren(head, stats, kindRow, ...(empty ? [hideToggle(empty)] : []), body);
+  applyHide();
 }
 
 function select(slugName, push) {
@@ -236,6 +271,9 @@ function drawGlobals() {
 }
 
 async function main() {
+  readHide();
+  // Another tab changed it, or the account's value arrived
+  addEventListener('storage', e => { if (e.key === HIDE_KEY || e.key === null) { readHide(); applyHide(); } });
   const [r, j, g, sc, ...parts] = await Promise.all([
     get('data/roles.json'), get('data/jinxes.json'), get('decisions/globals.json'), get('decisions/scripts.json'),
     ...[1, 2, 3, 4].map(n => get(`decisions/characters-${n}.json`, true)),
