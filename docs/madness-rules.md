@@ -2,94 +2,58 @@
 
 Status: draft rules for Storyteller-free play. Nothing here is built yet.
 
-Normally the Storyteller decides whether a player "broke madness". These rules replace that call with two parts:
+Normally the Storyteller decides whether a mad player "broke madness". Here no one judges that. A player who knows nothing about who is mad tries to spot it. If a mad player convinced the table, they're safe. If they were unconvincing, or told the wrong person, they can be caught.
 
-1. **The claim slot.** The engine checks it. Breaking madness in the slot is a plain fact, and the penalty follows automatically.
-2. **The Inquisitor.** Players hunt for it. A player can keep the slot right but still play the madness unconvincingly. Catching that is now a player's job, done at their own risk.
-
-Each penalty that the ability text says "might" happen **always** happens here. Nobody chooses whether it does.
+The player who does the catching is the **Understudy**, a new Outsider who has a reason of their own to catch a mad player, even one on their own team.
 
 ---
 
-## 1. The claim slot
+## The Understudy (Outsider)
 
-### 1.1 The slot
-- Every player has one public **claim slot**. It holds a character on the script, or **No claim**.
-- Everyone can see every slot at all times, alive or dead.
-- Every change is public and goes in the game log with the day and time.
+> **Understudy** — Each night\*, choose a player: if they were mad today, they die & you become their character and alignment. You lose unless you do this, even if your team wins.
 
-### 1.2 Dawn claims
-- Every dawn, before the day begins, each living player privately submits a claim. Keeping the current one counts as a submission.
-- All dawn claims are revealed at once. Everyone has the same chance to change, so a change at dawn does not by itself point to anyone.
-- A player who submits nothing keeps their current claim.
+### Guessing
+- **Once per day cycle:** one secret choice each night. There is no choice on the first night, because nobody has been mad yet.
+- **"Mad today"** means the player was under madness during the day that just ended:
+  - **Cerenovus:** the player chosen the night before, made mad about a character for that day.
+  - **Harpy:** the first player, made mad that the second is evil for that day.
+  - **Mutant:** sober and healthy, and so always mad about not being an Outsider.
+  - **Pixie:** playing their madness as their character for the day.
+- **A wrong guess** costs nothing. Nobody dies, and the Understudy can guess again the next night. Their only clue that it failed is that their character stayed the same.
+- **The guess is secret.** The death it causes looks like any other night death, so the town can't tell an Understudy kill from a Demon kill.
 
-### 1.3 Changes during the day
-- During the day a player may change their slot at any time, except while a vote is in progress.
-- Each change is revealed the moment it is made.
-- At night the slots are locked.
+### A correct guess
+1. The mad player dies.
+2. The Understudy becomes that player's character **and alignment**. Catching a mad Minion makes the Understudy an evil Minion. The Understudy learns their new character and alignment, the way a Pit-Hag change works.
+3. The Understudy's lose condition is satisfied for good. From then on they win or lose with their new team.
+4. Any ability "when you die" on the mad player's character triggers as normal.
 
-### 1.4 Breaking madness in the slot
-A player who is mad about a character **breaks madness** when either of these happens:
-- their revealed dawn claim is not what their madness requires; or
-- they change the slot during the day so that it no longer meets their madness.
+### The lose condition
+- An Understudy who never guesses correctly **loses**, even if good wins. This is a personal result, like the Politician's.
+- That is what makes the Understudy want to expose a mad teammate. Their own win needs it.
 
-The engine checks this at the moment the claim is revealed. It needs no other judgement.
+### Setup
+- The Understudy can be in play only when a madness source is in play: Cerenovus, Harpy, Mutant or Pixie.
+- This is deliberate hidden-state information. The Understudy knows madness is out there, and so does anyone they convince that they're the Understudy.
 
-| Source | The player is mad about | The slot must | Break → |
-|---|---|---|---|
-| **Cerenovus** | being character C (good; Goblin allowed by jinx) | show C all day | Executed at once; the day ends. |
-| **Mutant** (sober and healthy) | being an Outsider | never show an Outsider | Executed at once; the day ends. |
+### Drunk or poisoned
+- The choice has no effect: nobody dies and nothing changes. The Understudy learns nothing either, because a miss looks the same.
 
-"Executed" here is a real execution. It counts as the day's execution, and anything that triggers on execution, such as the Saint, triggers.
+---
 
-### 1.5 Characters that reward madness
-| Source | Rule |
+## How it replaces the Storyteller's judgement
+| Normally | Here |
 |---|---|
-| **Pixie** (character P) | The Pixie gains P's ability when P's player dies only if the Pixie's slot showed P without a break from their first dawn claim until that death. The Inquisitor can also strip it (see 2.4). |
-| **Ventriloquist** (Loric) | A nominee is "mad as a fresh character" if, when their nomination opens, their slot shows a character they have never claimed before and it stays unchanged until the vote ends. If they are then executed that day, they do not die. |
+| The Storyteller decides a mad player "wasn't convincing" and maybe executes them. | Only the Understudy can punish madness, and only by naming the right player. |
+| "Might be executed" is left to the Storyteller. | The penalty is death by the Understudy, at night, only on a correct guess. |
+| Telling a friend "I'm mad" is a break the Storyteller has to notice. | If that friend is the Understudy, or tells them, the leak gets punished by a player. |
 
-### 1.6 What the slot cannot show
-The Harpy ("mad that B is evil") and the Bigwig ("mad that the nominee is good") make players mad about another player's alignment, not about a character. The slot cannot hold that. For these, only the Inquisitor can catch a break (2.2).
-
----
-
-## 2. The Inquisitor (new Townsfolk)
-
-> **Inquisitor** — Once per day, publicly accuse a player of madness. If they are mad about it, they broke madness. If not, you die.
-
-### 2.1 Using it
-- Any player may announce an Inquisitor accusation, during the day but not while a vote is in progress. This works like a Slayer shot. If the accuser is not the Inquisitor, nothing happens.
-- Each Inquisitor gets one accusation per day.
-- The accusation is public and goes in the log.
-
-### 2.2 What can be accused
-| Form | Correct when |
-|---|---|
-| "**X is mad that they are C**" | X is under a Cerenovus madness about C, or X is the Pixie and P is C. |
-| "**X is mad about being an Outsider**" | X is the Mutant, sober and healthy. |
-| "**X is mad that Y is evil**" | The Harpy made X mad that Y is evil, and that madness applies today. |
-| "**X is mad that the nominee is good**" | Bigwig in play: X is the speaker the current nominee chose, and the vote has not happened yet. |
-
-The engine checks only whether the madness exists. It does not judge how well X played it: a player who played it perfectly is still caught by a correct accusation. Playing madness well matters because it keeps people from accusing you.
-
-### 2.3 The result
-- **Correct:** X broke madness. The penalty from its source applies at once:
-  - **Cerenovus, Mutant:** X is executed and the day ends.
-  - **Harpy:** X and Y both die.
-  - **Bigwig:** X dies.
-- **Wrong:** the Inquisitor dies.
-- **Drunk or poisoned Inquisitor, or the accuser is not the Inquisitor:** nothing happens. Nobody dies, and the town learns that.
-
-### 2.4 Accusing the Pixie
-A correct accusation against the Pixie does not kill anyone, because the Pixie's madness is voluntary. The Pixie loses the ability they were working towards. The Inquisitor survives.
-
-### 2.5 Night order and setup
-- The Inquisitor has no night ability and no setup effect.
-- It fits only scripts that have at least one madness source (Cerenovus, Mutant, Harpy, Pixie, or the Bigwig). On any other script it is a pure bluff target.
+The Cerenovus, Harpy and Mutant abilities stay as written, except that the Storyteller's "might be executed / might die" no longer applies. The Understudy's catch is the only consequence of madness.
 
 ---
 
-## 3. Open points
-- **Once per day** may be too strong on scripts with only the Mutant. A once-per-game version is the fallback.
-- **Harpy "one or both might die"** is fixed here as "both die". It could instead be a branch of the published decision tree once that exists.
-- **An evil twin of the Inquisitor** (a Minion who hunts good players' madness) is not covered here.
+## Open points
+- **Mad Demon** (for example through the Harpy): catching them would make the Understudy the Demon, and the game would go on. Allowed as written; check this in playtests.
+- **Madness source gone:** if the Cerenovus dies with no Mutant or Pixie in play, the Understudy can no longer win. That's harsh but readable; one option is to let them win anyway in that case.
+- **The Understudy turned evil:** do the Demon and Minions learn who they are? The current rule says no.
+- **Bigwig and Ventriloquist** (Loric madness) are not covered yet.
