@@ -8,6 +8,26 @@ The player who does the catching is the **Understudy**, a new Outsider who has a
 
 ---
 
+## Claims are tokens
+- **To claim a character, a player takes that character's token.** In the app this means tapping it, and it shows next to their name for everyone to see.
+- A claim is always **public**. What players say in private chats never counts as a claim.
+- Nobody has to hold a token. A player can put theirs down, or take a different one, at any time during the day. Every take and put-down goes in the public log.
+- Two players can hold the same character's token at once.
+
+### Madness means claiming publicly that day
+| Source | The mad player must | If they don't |
+|---|---|---|
+| **Cerenovus** (mad as C) | be holding C's token at the end of the day | they die at dusk |
+| **Mutant** | never take an Outsider token | they are executed at once, and the day ends |
+| **Harpy** (mad that Y is evil) | put an "evil" marker on Y's seat that day, and keep it there until the end of the day | they die at dusk, and Y might too (Harpy: both die) |
+| **Pixie** (mad as P) | be holding P's token when P dies | they don't gain P's ability |
+
+These checks are mechanical: either the token or marker is there or it isn't.
+
+Claiming isn't enough to be safe. A mad player who claims unconvincingly can still be caught by the Understudy that night and die.
+
+---
+
 ## The Understudy (Outsider)
 
 > **Understudy** — Each night\*, choose a player: if they were mad today, they die & you become their character and alignment. You lose unless you do this, even if your team wins.
@@ -15,10 +35,10 @@ The player who does the catching is the **Understudy**, a new Outsider who has a
 ### Guessing
 - **Once per day cycle:** one secret choice each night. There is no choice on the first night, because nobody has been mad yet.
 - **"Mad today"** means the player was under madness during the day that just ended:
-  - **Cerenovus:** the player chosen the night before, made mad about a character for that day.
-  - **Harpy:** the first player, made mad that the second is evil for that day.
+  - **Cerenovus:** the player chosen the night before, made mad about a character for that day, who claimed it and survived dusk.
+  - **Harpy:** the first player, made mad that the second is evil for that day, who marked them and survived dusk.
   - **Mutant:** sober and healthy, and so always mad about not being an Outsider.
-  - **Pixie:** playing their madness as their character for the day.
+  - **Pixie:** holding P's token at the end of the day.
 - **A wrong guess** costs nothing. Nobody dies, and the Understudy can guess again the next night. Their only clue that it failed is that their character stayed the same.
 - **The guess is secret.** The death it causes looks like any other night death, so the town can't tell an Understudy kill from a Demon kill.
 
@@ -78,31 +98,26 @@ With these two, everyone already knows who is mad: the spokesperson is chosen in
 ### Ventriloquist
 > If a player is mad as a fresh character during their nomination, they might not die if executed today.
 
-**Declarations at nomination**
-- When a player is nominated, they may publicly declare a character on the script, or declare nothing.
-- The app keeps every player's declarations for the whole game. This is the only record of claims, and it holds only what players declared at their own nominations.
-- A declaration is **fresh** if that player has never declared that character before.
+**A fresh claim**
+- A nominee is "mad as a fresh character" if, while their nomination is open, they take a token they have never held before in this game (the claim log shows this). They must still be holding it when the vote ends.
 
 **Surviving the execution**
-- A nominee who made a fresh declaration and is executed that day **does not die** if the declared character is:
+- A nominee who made a fresh claim and is executed that day **does not die** if that character is:
   - not in play; and
   - not one of the Demon's three bluffs.
 - Otherwise they die as normal.
 - A survival tells the table that the declared character is neither in play nor a Demon bluff. That hidden-state hint is deliberate.
-
-**No claim record outside this**
-- Players are never made to claim, and nobody dies for not claiming. Cerenovus, Harpy, Mutant and Pixie madness is enforced only by the Understudy naming the right player, and that doesn't depend on what anyone claimed.
 
 ---
 
 ## How it replaces the Storyteller's judgement
 | Normally | Here |
 |---|---|
-| The Storyteller decides a mad player "wasn't convincing" and maybe executes them. | Only the Understudy can punish madness, and only by naming the right player. |
-| "Might be executed" is left to the Storyteller. | The penalty is death by the Understudy, at night, only on a correct guess. |
+| The Storyteller decides whether a mad player claimed the character at all. | The token shows it: no public claim that day means death at dusk. |
+| The Storyteller decides a mad player "wasn't convincing" and maybe executes them. | Only the Understudy can punish an unconvincing claim, and only by naming the right player. |
 | Telling a friend "I'm mad" is a break the Storyteller has to notice. | If that friend is the Understudy, or tells them, the leak gets punished by a player. |
 
-The Cerenovus, Harpy and Mutant abilities stay as written, except that the Storyteller's "might be executed / might die" no longer applies. The Understudy's catch is the only consequence of madness.
+The Cerenovus, Harpy and Mutant abilities stay as written. The Storyteller's "might be executed / might die" becomes two fixed consequences: dying for not claiming publicly, and dying when the Understudy catches you.
 
 ---
 
