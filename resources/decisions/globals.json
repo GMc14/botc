@@ -1,0 +1,118 @@
+{
+ "about": "Global rules that replace the Storyteller's discretion. Every character entry in characters-*.json refers to these by id. A rule never asks a human to choose: it is a fixed procedure, a published tree, or a seeded draw.",
+ "rules": [
+  {
+   "id": "SEED",
+   "title": "The seed",
+   "summary": "Every 'random' choice is a draw from one game seed, committed before the game and revealed after it.",
+   "detail": [
+    "Before setup the app publishes SHA-256(seed). After the game it reveals the seed, so anyone can replay every draw and check that the rules were followed.",
+    "Each draw is labelled (e.g. 'night 2 / fortuneteller / answer'), so the same seed always gives the same result for the same decision, whatever order the decisions are made in.",
+    "'Seeded pick' below always means a uniform draw from this seed, among the options the rule lists."
+   ]
+  },
+  {
+   "id": "BAG",
+   "title": "Building the bag",
+   "summary": "The character counts come from the player count; each slot is a seeded pick from the script.",
+   "detail": [
+    "Townsfolk/Outsider/Minion/Demon counts follow the standard table for the player count.",
+    "Minions and the Demon are picked first, then their setup modifiers apply ([+2 Outsiders] and the like), then the good slots are filled.",
+    "A modifier that gives a choice ('+1 or -1 Outsider', 'might be +1') is a seeded pick between its options, each equally likely.",
+    "Characters that need another in play (a Huntsman needs the Damsel, the Understudy needs a madness source) are added or rerolled as their own entries say."
+   ]
+  },
+  {
+   "id": "BLUFFS",
+   "title": "Demon bluffs",
+   "summary": "Three seeded picks from the good characters on the script that are not in play.",
+   "detail": [
+    "Townsfolk first: the three bluffs are picked from not-in-play Townsfolk; Outsiders are used only if fewer than three Townsfolk are left.",
+    "A character that thinks it is something else (Drunk, Lunatic, Marionette) is decided before the bluffs, and the bluffs exclude what it thinks it is."
+   ]
+  },
+  {
+   "id": "FALSE",
+   "title": "Broken information (drunk, poisoned, Vortox)",
+   "summary": "When an ability's information can be wrong, the app answers for a seeded fake world instead of the real one.",
+   "detail": [
+    "Drunk or poisoned: the answer is a seeded pick from every answer the ability could legally give at this table, true answer included. Nobody chooses whether it helps either team.",
+    "Must be false (Vortox, and anything else that says 'false'): the same pick, but with every true answer removed.",
+    "Number answers pick from the legal range (e.g. 0..2 for an Empath). Yes/no answers are a coin flip (Vortox: the opposite of the truth). Player and character answers pick from players at the table and characters on the script of the right type.",
+    "A character's own entry can narrow this with a published tree, e.g. 'never show a character that is in play'."
+   ]
+  },
+  {
+   "id": "REGISTER",
+   "title": "Registration (Spy, Recluse and the like)",
+   "summary": "Each time an ability checks a 'might register' player, a seeded draw decides, separately for each check.",
+   "detail": [
+    "The chance is 1/2 unless the character's entry says otherwise.",
+    "If they register as a character, it is a seeded pick from that team's characters on the script (the Recluse as a Minion or Demon; the Spy as a Townsfolk or Outsider).",
+    "Within one night, one check always gets one answer: two abilities checking the same player on the same night share the draw."
+   ]
+  },
+  {
+   "id": "MIGHT",
+   "title": "'Might' outcomes",
+   "summary": "Any 'might' the Storyteller would decide is either fixed (always/never) or a seeded draw at a published chance.",
+   "detail": [
+    "Each character entry says which: 'always', 'never', or 'seeded at p'.",
+    "If the outcome picks a player (who dies instead, who is drunk), the entry lists the eligible players and the pick is seeded among them."
+   ]
+  },
+  {
+   "id": "PICK",
+   "title": "Storyteller picks a player or character",
+   "summary": "Where an ability has the Storyteller pick 'a player' or 'a character', it is a seeded pick among the eligible ones.",
+   "detail": [
+    "The entry lists who is eligible. If no one is, the ability does nothing and that is public as the ability says.",
+    "Ties ('if tied, the Storyteller chooses') are seeded picks among the tied options."
+   ]
+  },
+  {
+   "id": "MAD",
+   "title": "Madness",
+   "summary": "Claims are public character tokens; a mad player must take theirs that day and then claim nothing else, or die at dusk; the Understudy catches unconvincing madness.",
+   "detail": [
+    "Full rules: docs/madness-rules.md.",
+    "No one judges whether madness was convincing. The claim log is mechanical; the Understudy is a player."
+   ]
+  },
+  {
+   "id": "FORM",
+   "title": "Free-form speech becomes a menu",
+   "summary": "Abilities that depend on what a player says (questions, statements, advice) use a fixed menu the grimoire can answer.",
+   "detail": [
+    "Questions and statements are built from a published grammar: '<player> is <character / team / alignment>', 'there are <n> <team> in play', '<player> and <player> are the same alignment', joined with 'and' / 'or' / 'not'.",
+    "The app evaluates them against the grimoire. A statement it cannot evaluate cannot be made."
+   ]
+  },
+  {
+   "id": "DEATH",
+   "title": "Deaths and timing",
+   "summary": "Deaths are announced at dawn in seat order; abilities act at their night-order slot. Nothing is held back or delayed by choice.",
+   "detail": [
+    "Night order is the published night sheet.",
+    "Where an ability says the Storyteller may wake or tell a player 'at any time', the app tells them at the first moment the rule allows."
+   ]
+  },
+  {
+   "id": "TIMEOUT",
+   "title": "A player doesn't choose in time",
+   "summary": "A night or day choice not made before the timer runs out is a seeded pick among the legal choices.",
+   "detail": [
+    "Each prompt shows its timer. 'Optional' abilities (\"you may…\") count as choosing not to use them.",
+    "Once-per-game abilities are not spent by a timed-out optional choice."
+   ]
+  },
+  {
+   "id": "HUMAN",
+   "title": "No deterministic replacement yet",
+   "summary": "A few abilities exist only to give the Storyteller open-ended power. They are marked and left off Storyteller-free scripts until rewritten.",
+   "detail": [
+    "A script whose characters include one of these is shown as 'needs a rewrite' on the guide page."
+   ]
+  }
+ ]
+}

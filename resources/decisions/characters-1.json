@@ -1,0 +1,1371 @@
+{
+ "characters": [
+  {
+   "id": "steward",
+   "status": "automated",
+   "points": [
+    {
+     "id": "steward.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which good player to show",
+     "rule": "Seeded pick among all other players who register as good.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "steward.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy or Recluse can be the good player shown",
+     "rule": "Draw each one's registration before the pick: the Spy may register as evil (left out), and the Recluse may register as evil (left out).",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "steward.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which player to show",
+     "rule": "Seeded pick among all other players.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only among other players who are evil",
+      "else": "pick among all other players"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knight",
+   "status": "automated",
+   "points": [
+    {
+     "id": "knight.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which 2 players to show",
+     "rule": "Seeded pick of 2 different players among all others who do not register as the Demon.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "knight.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Recluse counts as the Demon",
+     "rule": "Draw the Recluse's registration before the pick; if they register as the Demon they cannot be shown.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "knight.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which 2 players to show",
+     "rule": "Seeded pick of any 2 other players.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick 2 players of whom at least one is the Demon",
+      "else": "pick any 2 other players"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chef",
+   "status": "automated",
+   "points": [
+    {
+     "id": "chef.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy and Recluse count as evil in the pairs",
+     "rule": "One draw for each of them; the count of neighbouring evil pairs is then worked out from the circle.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "chef.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which number to give",
+     "rule": "Seeded pick from 0 up to one less than the number of evil players this player count has, widened to include the true number if it is higher.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "remove the true number, then pick",
+      "else": "pick from the whole range"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noble",
+   "status": "automated",
+   "points": [
+    {
+     "id": "noble.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which 3 players to show, exactly 1 of them evil",
+     "rule": "Seeded pick of 1 player who registers as evil and 2 who register as good, none of them the Noble; they are shown in seat order.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "noble.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy and Recluse count as good or evil",
+     "rule": "Draw each one's registration once before picking the three.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "noble.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which 3 players to show",
+     "rule": "Seeded pick of any 3 other players.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only among groups of 3 that do not contain exactly 1 evil player",
+      "else": "pick any 3 other players"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "investigator",
+   "status": "automated",
+   "points": [
+    {
+     "id": "investigator.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which Minion to show, and which other player is the decoy",
+     "rule": "Seeded pick among players who register as a Minion; seeded pick of the decoy among all other players except the Investigator.",
+     "tree": {
+      "if": "at least one player registers as a Minion",
+      "then": "show one of them (seeded) with their Minion character and a seeded decoy",
+      "else": "the app says no Minion was found"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "investigator.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Recluse shows as a Minion, or the Spy hides",
+     "rule": "Draw the Recluse's and Spy's registration. A Recluse who registers as a Minion shows a seeded Minion from the script.",
+     "tree": {
+      "if": "the draws would leave no Minion to show but the Spy is in play",
+      "then": "show the Spy as the Spy",
+      "else": "use the draws as they are"
+     },
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "investigator.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which Minion and which 2 players to show",
+     "rule": "Seeded pick of any Minion on the script and any 2 other players.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only combinations where neither of the 2 players is that character",
+      "else": "pick any combination, true ones included"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "washerwoman",
+   "status": "automated",
+   "points": [
+    {
+     "id": "washerwoman.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which Townsfolk to show, and which other player is the decoy",
+     "rule": "Seeded pick of a player who registers as a Townsfolk (not the Washerwoman); seeded pick of the decoy among all other players except the Washerwoman.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "washerwoman.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy can be the Townsfolk shown",
+     "rule": "Draw the Spy's registration; if they register as a Townsfolk, they join the pool with a seeded Townsfolk from the script.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "washerwoman.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which Townsfolk and which 2 players to show",
+     "rule": "Seeded pick of any Townsfolk on the script and any 2 other players.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only combinations where neither of the 2 players is that character",
+      "else": "pick any combination, true ones included"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clockmaker",
+   "status": "automated",
+   "points": [
+    {
+     "id": "clockmaker.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy counts as a Minion, and the Recluse as a Minion or Demon",
+     "rule": "Draw both, then take the fewest seats from any Demon to any Minion. The Summoner counts as the Demon (jinx), and if no Demon or no Minion registers the answer is 0.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "clockmaker.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which number to give",
+     "rule": "Seeded pick from 1 up to half the number of players, rounded down.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "remove the true number, then pick",
+      "else": "pick from the whole range"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grandmother",
+   "status": "automated",
+   "points": [
+    {
+     "id": "grandmother.grandchild",
+     "kind": "setup",
+     "when": "First night",
+     "decides": "Which good player is the grandchild",
+     "rule": "Seeded pick among all other players who register as good; show their character. The app marks them as the grandchild.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "grandmother.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy can be the grandchild, or the Recluse cannot",
+     "rule": "A Spy who registers as good can be picked and shows a seeded Townsfolk or Outsider; a Recluse who registers as evil cannot be picked.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "grandmother.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which player and character to show as grandchild",
+     "rule": "Seeded pick of any other player and any good character on the script; the player shown is the one marked as grandchild.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only a character that the shown player does not have",
+      "else": "pick any player and any good character"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "grandmother.death",
+     "kind": "timing",
+     "when": "Any night the Demon kills the grandchild",
+     "decides": "Whether the Grandmother dies too",
+     "rule": "She dies the same night if the Demon kills the marked player while she is sober and healthy. No other cause of death counts.",
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "librarian",
+   "status": "automated",
+   "points": [
+    {
+     "id": "librarian.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which Outsider to show and the decoy, or that there are none",
+     "rule": "Seeded pick among players who register as an Outsider (the Drunk shows as the Drunk), plus a seeded decoy who is not the Librarian.",
+     "tree": {
+      "if": "no player registers as an Outsider",
+      "then": "show zero",
+      "else": "show one Outsider player (seeded) with their character and a seeded decoy"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "librarian.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy shows as an Outsider, or the Recluse does not",
+     "rule": "Draw both. A Spy registering as an Outsider shows a seeded Outsider from the script; a Recluse registering as evil is not counted.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "librarian.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Whether to show zero or a false Outsider",
+     "rule": "First a seeded pick between 'zero' and each Outsider on the script; if an Outsider, a seeded pick of 2 other players.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "leave out every true answer ('zero' only if an Outsider is in play; never a pair containing that Outsider)",
+      "else": "keep every answer, true ones included"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shugenja",
+   "status": "automated",
+   "points": [
+    {
+     "id": "shugenja.tie",
+     "kind": "st-pick",
+     "when": "First night",
+     "decides": "Which way to point when the closest evil players are equally far both ways",
+     "rule": "Count seats each way to the nearest other player who registers as evil.",
+     "tree": {
+      "if": "both distances are equal",
+      "then": "seeded coin flip",
+      "else": "point to the shorter way"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "shugenja.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy and Recluse count as evil",
+     "rule": "Draw each one's registration before counting.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "shugenja.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which way to point",
+     "rule": "Seeded coin flip.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": {
+       "if": "the two distances are equal",
+       "then": "seeded coin flip, since either way is allowed",
+       "else": "point the wrong way"
+      },
+      "else": "seeded coin flip"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pixie",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "pixie.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which in-play Townsfolk the Pixie learns",
+     "rule": "Seeded pick among the Townsfolk in play, not the Pixie.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "pixie.register",
+     "kind": "registration",
+     "when": "First night",
+     "decides": "Whether the Spy's apparent Townsfolk can be the one shown",
+     "rule": "Draw the Spy's registration; if they register as a Townsfolk, a seeded Townsfolk from the script joins the pool.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "pixie.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which character to show",
+     "rule": "Seeded pick of any other Townsfolk on the script.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only a Townsfolk not in play",
+      "else": "pick any Townsfolk except the Pixie"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "pixie.mad",
+     "kind": "madness",
+     "when": "Every day until the shown Townsfolk dies",
+     "decides": "Whether the Pixie was mad enough to gain the ability",
+     "rule": "Rule change: the Pixie counts as mad only by the claim log. They gain the ability if they took that character's token and have taken no other since when it dies.",
+     "uses": [
+      "MAD"
+     ]
+    },
+    {
+     "id": "pixie.gain",
+     "kind": "timing",
+     "when": "When the shown character dies",
+     "decides": "Whether and when the Pixie gains the ability",
+     "rule": "The Pixie gets the ability at once if the claim test passes and they are sober and healthy; a 'start knowing' or night ability acts at its next night-order slot.",
+     "uses": [
+      "MAD",
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bountyhunter",
+   "status": "automated",
+   "points": [
+    {
+     "id": "bountyhunter.eviltownsfolk",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Which Townsfolk is evil",
+     "rule": "Seeded pick among the in-play Townsfolk other than the Bounty Hunter; that player is told they are evil.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "bountyhunter.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which evil player to show",
+     "rule": "Seeded pick among players who register as evil.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "bountyhunter.next",
+     "kind": "info-choice",
+     "when": "The night the known player has died (today or tonight)",
+     "decides": "Which evil player to show next",
+     "rule": "Seeded pick among living evil players not shown before. If they died after the Bounty Hunter's slot, it happens the next night.",
+     "tree": {
+      "if": "a living evil player has not been shown yet",
+      "then": "show one of them (seeded)",
+      "else": "show nothing"
+     },
+     "uses": [
+      "PICK",
+      "DEATH"
+     ]
+    },
+    {
+     "id": "bountyhunter.register",
+     "kind": "registration",
+     "when": "Whenever a player is shown",
+     "decides": "Whether the Spy or Recluse counts as evil",
+     "rule": "Draw each one's registration for that night before the pick.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "bountyhunter.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play (on nights a player is shown)",
+     "decides": "Which player to show",
+     "rule": "Seeded pick of any other player; that player is the one now watched.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only among players who are not evil",
+      "else": "pick any other player"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "bountyhunter.philosopher",
+     "kind": "might",
+     "when": "Jinx: a Philosopher gains the Bounty Hunter ability",
+     "decides": "Whether a Townsfolk turns evil",
+     "rule": "Always: a seeded pick among good Townsfolk other than the Philosopher turns evil and is told. Skipped if a Townsfolk is already evil.",
+     "uses": [
+      "MIGHT",
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empath",
+   "status": "automated",
+   "points": [
+    {
+     "id": "empath.register",
+     "kind": "registration",
+     "when": "Each night",
+     "decides": "Whether a Spy or Recluse neighbour counts as evil",
+     "rule": "A fresh draw each night for each of them who is one of the 2 living neighbours.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "empath.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which number to give",
+     "rule": "Seeded pick from 0, 1 or 2.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "remove the true number, then pick",
+      "else": "pick from 0, 1, 2"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "highpriestess",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "highpriestess.show",
+     "kind": "st-pick",
+     "when": "Each night",
+     "decides": "Which player you 'should talk to most'",
+     "rule": "Rule change: a seeded pick of one group, then of one player in it: living evil players, living good players with an information ability, or all other living players. Empty groups are left out, and last night's player is not repeated unless nobody else is left.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "highpriestess.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which player to point to",
+     "rule": "Seeded pick among all other living players.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "remove the player the normal rule would have shown, then pick",
+      "else": "pick any other living player"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sailor",
+   "status": "automated",
+   "points": [
+    {
+     "id": "sailor.drunk",
+     "kind": "st-pick",
+     "when": "Each night",
+     "decides": "Whether the Sailor or the chosen player is drunk",
+     "rule": "Seeded coin flip between the two, drunk until dusk.",
+     "tree": {
+      "if": "the Sailor is already drunk or poisoned",
+      "then": "nobody is made drunk and the Sailor can die",
+      "else": {
+       "if": "the Sailor chose themself",
+       "then": "the Sailor is drunk",
+       "else": "seeded 1/2: the Sailor or the chosen player is drunk"
+      }
+     },
+     "uses": [
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balloonist",
+   "status": "automated",
+   "points": [
+    {
+     "id": "balloonist.setup",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Whether to add 0 or 1 Outsider",
+     "rule": "Seeded pick between +0 and +1.",
+     "uses": [
+      "BAG"
+     ]
+    },
+    {
+     "id": "balloonist.show",
+     "kind": "info-choice",
+     "when": "Each night",
+     "decides": "Which player of a new character type to show",
+     "rule": "Seeded pick among all other players (alive or dead) whose registered type differs from the type the last shown player registered as.",
+     "tree": {
+      "if": "it is the Balloonist's first showing",
+      "then": "pick any other player",
+      "else": "pick among other players of a different type from last time"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "balloonist.register",
+     "kind": "registration",
+     "when": "Each night",
+     "decides": "What type the Spy or Recluse shows as",
+     "rule": "Draw their registration each night before the pick, and remember the type used.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "balloonist.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which player to show",
+     "rule": "Seeded pick of any other player.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": {
+       "if": "it is the first showing",
+       "then": "pick any other player",
+       "else": "pick only among players of the same type as last time"
+      },
+      "else": "pick any other player"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "balloonist.marionette",
+     "kind": "setup",
+     "when": "Jinx: the Marionette thinks they are the Balloonist",
+     "decides": "Whether an Outsider was added",
+     "rule": "Seeded pick between +0 and +1, the same as for a real Balloonist.",
+     "uses": [
+      "BAG"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "general.judge",
+     "kind": "st-pick",
+     "when": "Each night",
+     "decides": "Which alignment is 'winning'",
+     "rule": "Rule change: compare the share of starting good players still alive with the share of starting evil players still alive (Travellers ignored).",
+     "tree": {
+      "if": "the good share is more than 15 points higher",
+      "then": "good",
+      "else": {
+       "if": "the evil share is more than 15 points higher",
+       "then": "evil",
+       "else": "neither"
+      }
+     },
+     "uses": []
+    },
+    {
+     "id": "general.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which thumb to give",
+     "rule": "Seeded pick from good, evil or neither.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "remove the true answer, then pick",
+      "else": "pick from all three"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "preacher",
+   "status": "automated",
+   "points": [
+    {
+     "id": "preacher.register",
+     "kind": "registration",
+     "when": "Each night",
+     "decides": "Whether a chosen Spy or Recluse counts as a Minion",
+     "rule": "Draw their registration at the moment they are chosen.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "preacher.legion",
+     "kind": "might",
+     "when": "Jinx: the Preacher chooses a Legion player",
+     "decides": "Whether the Preacher learns they are Legion",
+     "rule": "Legion keeps its ability. Seeded 1/2, drawn once per game: the Preacher is told that the chosen player is Legion.",
+     "uses": [
+      "MIGHT"
+     ]
+    },
+    {
+     "id": "preacher.summoner",
+     "kind": "st-pick",
+     "when": "Jinx: the living Summoner has no ability when the summoning is due",
+     "decides": "Who becomes which Demon",
+     "rule": "The game makes the Summoner's choice: a seeded living player becomes a seeded Demon from the script, and is evil.",
+     "uses": [
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chambermaid",
+   "status": "automated",
+   "points": [
+    {
+     "id": "chambermaid.woke",
+     "kind": "timing",
+     "when": "Each night",
+     "decides": "Who counts as having woken due to their ability",
+     "rule": "Count the chosen players who woke at their own night-sheet slot, including a Drunk, Lunatic or Marionette acting as what they think they are. Being woken for team information or by someone else's ability does not count; a wake still due later tonight does (including the Mathematician, jinx).",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "chambermaid.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which number to give",
+     "rule": "Seeded pick from 0, 1 or 2.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "remove the true number, then pick",
+      "else": "pick from 0, 1, 2"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "villageidiot",
+   "status": "automated",
+   "points": [
+    {
+     "id": "villageidiot.count",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "How many extra Village Idiots",
+     "rule": "Seeded pick of 0, 1 or 2 extras, limited to the Townsfolk slots available.",
+     "uses": [
+      "BAG"
+     ]
+    },
+    {
+     "id": "villageidiot.drunk",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Which Village Idiot is drunk",
+     "rule": "Seeded pick among all the Village Idiots.",
+     "tree": {
+      "if": "there are 2 or more Village Idiots",
+      "then": "one of them (seeded) is drunk",
+      "else": "none is drunk"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "villageidiot.register",
+     "kind": "registration",
+     "when": "Each night",
+     "decides": "What alignment a chosen Spy or Recluse shows",
+     "rule": "A separate draw for each check; two Village Idiots choosing the same player that night get the same answer.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "villageidiot.order",
+     "kind": "timing",
+     "when": "Each night",
+     "decides": "What order the Village Idiots wake in",
+     "rule": "Seat order clockwise from the first seat.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "villageidiot.false",
+     "kind": "malfunction",
+     "when": "Each night, if this Village Idiot is drunk, poisoned or a Vortox is in play",
+     "decides": "Which thumb to give",
+     "rule": "Seeded coin flip.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "the opposite of the truth",
+      "else": "seeded coin flip"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "villageidiot.pithag",
+     "kind": "setup",
+     "when": "Jinx: the Pit-Hag makes an extra Village Idiot",
+     "decides": "Which Village Idiot is now drunk",
+     "rule": "Seeded pick among all the Village Idiots, made again each time the Pit-Hag adds one.",
+     "uses": [
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snakecharmer",
+   "status": "automated",
+   "points": [
+    {
+     "id": "snakecharmer.recluse",
+     "kind": "might",
+     "when": "Each night the Recluse is chosen",
+     "decides": "Whether the Recluse swaps as if they were the Demon",
+     "rule": "Never: only a real Demon swaps with the Snake Charmer.",
+     "uses": [
+      "MIGHT"
+     ]
+    },
+    {
+     "id": "snakecharmer.swap",
+     "kind": "timing",
+     "when": "The night the Demon is chosen",
+     "decides": "What the two swapped players are told",
+     "rule": "Both are told their new character and alignment at once and nothing more; no new Minion information or bluffs are given. The new Snake Charmer stays poisoned.",
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mathematician",
+   "status": "automated",
+   "points": [
+    {
+     "id": "mathematician.abnormal",
+     "kind": "timing",
+     "when": "Each night",
+     "decides": "What counts as an ability working abnormally",
+     "rule": "Count each other player, since dawn, whose ability gave a different result or effect than it would have if no other character had interfered. True information from a drunk player does not count; wrong Drunk or Marionette results and a Lunatic attacking someone other than the real Demon did (jinxes) do.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "mathematician.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which number to give",
+     "rule": "Seeded pick from 0 to 5, widened to include the true number if it is higher.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "remove the true number, then pick",
+      "else": "pick from the whole range"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "king",
+   "status": "automated",
+   "points": [
+    {
+     "id": "king.demon",
+     "kind": "timing",
+     "when": "First night, and whenever a new Demon appears",
+     "decides": "When the Demon learns who the King is",
+     "rule": "The Demon is told at the first night-order slot after becoming the Demon, if the King is sober and healthy.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "king.show",
+     "kind": "info-choice",
+     "when": "Each night the dead equal or outnumber the living",
+     "decides": "Which living character to show",
+     "rule": "Seeded pick among the characters of other living players, preferring ones not shown before. With Leviathan or Riot in play, one dead player is enough (jinx).",
+     "tree": {
+      "if": "some living character has not been shown yet",
+      "then": "seeded pick among those",
+      "else": "seeded pick among all other living characters"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "king.register",
+     "kind": "registration",
+     "when": "Each night the King learns",
+     "decides": "What character the Spy or Recluse counts as",
+     "rule": "Draw their registration before the pick.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "king.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which character to show",
+     "rule": "Seeded pick of any character on the script.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only characters no living player has",
+      "else": "pick any character on the script"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "king.demonfalse",
+     "kind": "malfunction",
+     "when": "First night, if the King is drunk or poisoned",
+     "decides": "Who the Demon is told is the King",
+     "rule": "Seeded pick of any player other than the Demon, the real King included.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dreamer",
+   "status": "automated",
+   "points": [
+    {
+     "id": "dreamer.show",
+     "kind": "info-choice",
+     "when": "Each night",
+     "decides": "Which wrong character to pair with the true one",
+     "rule": "The true character (the Drunk shows as the Drunk) goes in the good or evil slot by its type; the other slot is a seeded pick from all characters of the other alignment on the script.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "dreamer.register",
+     "kind": "registration",
+     "when": "Each night the Spy or Recluse is chosen",
+     "decides": "Which character the Spy or Recluse appears as",
+     "rule": "If they register as something else, that seeded character is used as the 'true' one.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "dreamer.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which two characters to show",
+     "rule": "Seeded pick of any good and any evil character on the script.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick so that neither is the chosen player's character",
+      "else": "pick any pair, true ones included"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fortuneteller",
+   "status": "automated",
+   "points": [
+    {
+     "id": "fortuneteller.redherring",
+     "kind": "setup",
+     "when": "First night (or when the ability is gained)",
+     "decides": "Which good player is the red herring",
+     "rule": "Seeded pick among all good players, the Fortune Teller included.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "fortuneteller.redherringmoves",
+     "kind": "rules-break",
+     "when": "If the red herring stops being good",
+     "decides": "Who registers as a Demon instead",
+     "rule": "A new seeded pick among the good players; otherwise the red herring never changes.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "fortuneteller.register",
+     "kind": "registration",
+     "when": "Each night the Recluse is chosen",
+     "decides": "Whether the Recluse reads as a Demon",
+     "rule": "Draw the Recluse's registration for that check.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "fortuneteller.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk, poisoned or a Vortox is in play",
+     "decides": "Whether to answer yes or no",
+     "rule": "Seeded coin flip.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "the opposite of the truth",
+      "else": "seeded coin flip"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cultleader",
+   "status": "automated",
+   "points": [
+    {
+     "id": "cultleader.align",
+     "kind": "st-pick",
+     "when": "Each night",
+     "decides": "Which neighbour's alignment the Cult Leader takes",
+     "rule": "Seeded pick of one of the 2 living neighbours; the player is told only if their alignment changes.",
+     "tree": {
+      "if": "a jinx stops them turning good (the Demon has it from the Boffin, or an evil player was made Cult Leader by the Pit-Hag) and the pick is good",
+      "then": "they stay evil",
+      "else": "take the alignment of a seeded living neighbour"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "cultleader.register",
+     "kind": "registration",
+     "when": "Each night",
+     "decides": "What alignment a Spy or Recluse neighbour passes on",
+     "rule": "Draw their registration before taking the alignment.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "cultleader.cult",
+     "kind": "free-form",
+     "when": "Each day",
+     "decides": "How and when players 'choose to join your cult'",
+     "rule": "Once a day, before nominations close, the Cult Leader may press 'Call the cult'; every player, alive or dead, secretly answers join or refuse. If all good players join, the Cult Leader's team wins; only the failure or win is announced.",
+     "uses": []
+    },
+    {
+     "id": "cultleader.false",
+     "kind": "malfunction",
+     "when": "If drunk or poisoned",
+     "decides": "Whether the alignment changes or a call can win",
+     "rule": "The alignment does not change, nothing is shown, and a call cannot win.",
+     "uses": []
+    }
+   ]
+  },
+  {
+   "id": "flowergirl",
+   "status": "automated",
+   "points": [
+    {
+     "id": "flowergirl.register",
+     "kind": "registration",
+     "when": "Each night except the first",
+     "decides": "Whether a voting Recluse counts as a Demon",
+     "rule": "Draw the Recluse's registration. A vote counts if the hand was raised on any nomination today (not an exile) by someone who was a Demon at that moment.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "flowergirl.false",
+     "kind": "malfunction",
+     "when": "Each night except the first, if drunk, poisoned or a Vortox is in play",
+     "decides": "Whether to nod or shake",
+     "rule": "Seeded coin flip.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "the opposite of the truth",
+      "else": "seeded coin flip"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "towncrier",
+   "status": "automated",
+   "points": [
+    {
+     "id": "towncrier.register",
+     "kind": "registration",
+     "when": "Each night except the first",
+     "decides": "Whether a nominating Spy or Recluse counts as a Minion",
+     "rule": "Draw their registration if they nominated today. Exile calls are not nominations.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "towncrier.false",
+     "kind": "malfunction",
+     "when": "Each night except the first, if drunk, poisoned or a Vortox is in play",
+     "decides": "Whether to nod or shake",
+     "rule": "Seeded coin flip.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "the opposite of the truth",
+      "else": "seeded coin flip"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oracle",
+   "status": "automated",
+   "points": [
+    {
+     "id": "oracle.register",
+     "kind": "registration",
+     "when": "Each night except the first",
+     "decides": "Whether a dead Spy or Recluse counts as evil",
+     "rule": "A fresh draw each night for each of them who is dead.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "oracle.false",
+     "kind": "malfunction",
+     "when": "Each night except the first, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which number to give",
+     "rule": "Seeded pick from 0 up to the number of dead players.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "remove the true number, then pick",
+      "else": "pick from the whole range"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "undertaker",
+   "status": "automated",
+   "points": [
+    {
+     "id": "undertaker.which",
+     "kind": "timing",
+     "when": "Each night except the first",
+     "decides": "Which character to show after an execution",
+     "rule": "Show the character the player had when they died by execution, the Drunk as the Drunk; show each if more than one died that way. An execution nobody died from shows nothing.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "undertaker.register",
+     "kind": "registration",
+     "when": "The night after a Spy or Recluse is executed",
+     "decides": "Which character they appear as",
+     "rule": "Draw their registration for this check.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "undertaker.false",
+     "kind": "malfunction",
+     "when": "Each night except the first, if drunk, poisoned or a Vortox is in play",
+     "decides": "Which character to show",
+     "rule": "If someone died by execution today, a seeded pick of any character on the script; otherwise nothing.",
+     "tree": {
+      "if": "a Vortox is in play",
+      "then": "pick only characters other than the true one",
+      "else": "pick any character, the true one included"
+     },
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "innkeeper",
+   "status": "automated",
+   "points": [
+    {
+     "id": "innkeeper.drunk",
+     "kind": "st-pick",
+     "when": "Each night except the first",
+     "decides": "Which of the 2 chosen players is drunk",
+     "rule": "Seeded coin flip between them, drunk until dusk. If it lands on the Innkeeper, neither player is protected.",
+     "uses": [
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monk",
+   "status": "automated",
+   "points": []
+  },
+  {
+   "id": "gambler",
+   "status": "automated",
+   "points": [
+    {
+     "id": "gambler.register",
+     "kind": "registration",
+     "when": "Each night the guess is about a Spy or Recluse",
+     "decides": "Whether a guess about them is right",
+     "rule": "Draw their registration; the guess is right if it matches what they register as for this check.",
+     "uses": [
+      "REGISTER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acrobat",
+   "status": "automated",
+   "points": [
+    {
+     "id": "acrobat.check",
+     "kind": "timing",
+     "when": "Each night except the first",
+     "decides": "When the chosen player's state is checked",
+     "rule": "The Acrobat dies at once if the player is already drunk or poisoned when chosen, or the moment they become so before dawn.",
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exorcist",
+   "status": "automated",
+   "points": [
+    {
+     "id": "exorcist.register",
+     "kind": "registration",
+     "when": "Each night the Recluse is chosen",
+     "decides": "Whether the Recluse counts as the Demon",
+     "rule": "Draw their registration; if they count as the Demon, they are told who the Exorcist is.",
+     "uses": [
+      "REGISTER"
+     ]
+    }
+   ]
+  }
+ ]
+}

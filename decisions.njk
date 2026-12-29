@@ -1,0 +1,38 @@
+---
+title: "GMc14 - Blood on the Clocktower without a Storyteller"
+favicon: "/games/botc/favicon.svg"
+---
+{#
+  The Storyteller-free guide: for each popular script (resources/decisions/scripts.json), every
+  point where a Storyteller would decide something, and the published deterministic rule that
+  replaces it (resources/decisions/characters-*.json, globals.json). Madness: docs/madness-rules.md.
+  Logic and rendering: decisions.js. Tab state lives in the URL hash only (#tb, #catfishing...).
+#}
+{% extends "base.njk" %}
+{% block css %}
+	<link rel="stylesheet" href="/games/botc/almanac.css?v=20261221a">
+	<link rel="stylesheet" href="/games/botc/decisions.css?v=20261229a">
+	<script type="module" src="/games/botc/decisions.js?v=20261229a"></script>
+{% endblock %}
+{% block content %}
+<div class="botc-page dg">
+	<section class="botc-hero">
+		<h1 class="dg-title">No Storyteller needed</h1>
+		<p class="botc-lede">Every place a Storyteller would make a call, script by script, and the published rule that makes it instead. The rules may look at hidden facts, but nobody chooses: each "random" pick comes from a seed whose fingerprint is shown before the game and revealed after it, so anyone can check the game was run fairly.</p>
+		<div class="botc-play">
+			<a class="botc-btn" href="/games/botc/" title="Back to the character almanac">Character almanac</a>
+			<a class="botc-btn" href="https://github.com/GMc14/botc/blob/main/docs/madness-rules.md" target="_blank" rel="noopener" title="The full madness rules: claim tokens and the Understudy" data-online-only data-offline-title="Needs a connection">Madness rules</a>
+		</div>
+	</section>
+
+	<nav class="dg-tabs" id="dg-tabs" role="tablist" aria-label="Scripts"></nav>
+	<section class="dg-panel" id="dg-panel" role="tabpanel" aria-live="polite">
+		<p class="dg-loading">Loading the catalogue…</p>
+	</section>
+
+	<details class="dg-globals" id="dg-globals">
+		<summary title="The shared rules every character entry refers to">Shared rules</summary>
+		<div id="dg-globals-list"></div>
+	</details>
+</div>
+{% endblock %}

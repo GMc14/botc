@@ -1,0 +1,1749 @@
+{
+ "characters": [
+  {
+   "id": "hermit",
+   "status": "automated",
+   "points": [
+    {
+     "id": "hermit.bag",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Whether the Hermit lowers the Outsider count by 0 or 1",
+     "rule": "Seeded pick between 0 and -1.",
+     "tree": {
+      "if": "there is no other Outsider slot to remove",
+      "then": "remove none",
+      "else": "seeded pick between 0 and -1"
+     },
+     "uses": [
+      "BAG"
+     ]
+    },
+    {
+     "id": "hermit.abilities",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Which Outsider abilities the Hermit has",
+     "rule": "Every other Outsider on the script, in play or not. Each of those entries applies to the Hermit, including its setup, madness and registration points."
+    },
+    {
+     "id": "hermit.selfimage",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "What the Hermit thinks they are when the script has the Drunk or the Lunatic",
+     "rule": "The Drunk or Lunatic ability decides what the Hermit is shown, using that entry's setup rule.",
+     "tree": {
+      "if": "the script has both the Drunk and the Lunatic",
+      "then": "seeded pick of one of the two; only that one's false self-image applies",
+      "else": {
+       "if": "the script has the Drunk",
+       "then": "they are shown a Townsfolk as the Drunk would be, and only that Townsfolk ability is drunk",
+       "else": {
+        "if": "the script has the Lunatic",
+        "then": "they are shown a Demon as the Lunatic would be",
+        "else": "they are shown the Hermit token"
+       }
+      }
+     },
+     "uses": [
+      "PICK",
+      "BLUFFS"
+     ]
+    },
+    {
+     "id": "hermit.order",
+     "kind": "timing",
+     "when": "When two of the Hermit's abilities trigger at once",
+     "decides": "Which takes effect first",
+     "rule": "Abilities act in night-sheet order; abilities with no night slot act in the order the script lists them.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "hermit.malfunction",
+     "kind": "malfunction",
+     "when": "While drunk or poisoned",
+     "decides": "Which abilities stop working",
+     "rule": "All of them at once, each as its own entry says. The Ogre choice still works, because its ability says so."
+    }
+   ]
+  },
+  {
+   "id": "butler",
+   "status": "automated",
+   "points": [
+    {
+     "id": "butler.vote",
+     "kind": "rules-break",
+     "when": "Each vote the day after the Butler chooses",
+     "decides": "Whether the Butler's vote is allowed",
+     "rule": "The app only counts the Butler's hand if their master's hand is up when the vote closes; no one has to police it. With the Organ Grinder causing hidden votes, the Butler may raise their hand and it counts only if the master voted too (jinx).",
+     "tree": {
+      "if": "the Butler is sober, healthy and alive",
+      "then": "count the vote only if the master voted",
+      "else": "count the vote normally"
+     }
+    }
+   ]
+  },
+  {
+   "id": "goon",
+   "status": "automated",
+   "points": [
+    {
+     "id": "goon.first",
+     "kind": "timing",
+     "when": "Each night",
+     "decides": "Who was the 1st player to choose the Goon",
+     "rule": "The first choice in night-sheet order counts; if one ability chooses several players at once, that choice counts as one. Seeded picks made by the app for a character or for the Storyteller are not a player choosing.",
+     "uses": [
+      "SEED"
+     ]
+    },
+    {
+     "id": "goon.effect",
+     "kind": "timing",
+     "when": "When a player chooses the Goon",
+     "decides": "When the chooser's drunkenness and the alignment change happen",
+     "rule": "Both apply at once, before the chooser's ability resolves, so that ability fails; the Goon is told their new alignment only when it changes.",
+     "tree": {
+      "if": "the Goon is drunk or poisoned, or already had a first chooser tonight",
+      "then": "nothing happens",
+      "else": {
+       "if": "a jinx stops this Goon turning good (Demon with the Goon ability, or an evil player made Goon by the Pit-Hag) and the chooser is good",
+       "then": "the chooser is drunk and the Goon stays evil",
+       "else": "the chooser is drunk until dusk and the Goon takes their alignment"
+      }
+     },
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "goon.register",
+     "kind": "registration",
+     "when": "When a Spy or Recluse is the first chooser",
+     "decides": "Which alignment the Goon takes",
+     "rule": "Draw the chooser's registration; the Goon takes the registered alignment.",
+     "uses": [
+      "REGISTER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ogre",
+   "status": "automated",
+   "points": [
+    {
+     "id": "ogre.register",
+     "kind": "registration",
+     "when": "When the Ogre chooses",
+     "decides": "What alignment the chosen player counts as",
+     "rule": "The Ogre takes the registered alignment. The Spy always registers as evil to the Ogre (jinx); a Recluse gets a draw, and if they register as evil the Ogre learns they are now evil (jinx).",
+     "tree": {
+      "if": "the chosen player is the Spy",
+      "then": "the Ogre becomes evil",
+      "else": {
+       "if": "the chosen player is the Recluse and the draw says evil",
+       "then": "the Ogre becomes evil and is told so",
+       "else": "the Ogre takes the chosen player's alignment and is not told"
+      }
+     },
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "ogre.timing",
+     "kind": "timing",
+     "when": "1st night, or the night the Ogre is created",
+     "decides": "When the choice happens if the Ogre arrives mid-game",
+     "rule": "At the Ogre's next night-order slot after they become the Ogre. It works even if drunk or poisoned; an evil player turned into the Ogre by the Pit-Hag cannot turn good (jinx).",
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lunatic",
+   "status": "automated",
+   "points": [
+    {
+     "id": "lunatic.demon",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Which Demon the Lunatic thinks they are",
+     "rule": "Show the character of the real Demon, so the two cannot be told apart by their token.",
+     "tree": {
+      "if": "a Demon is in play",
+      "then": "show that Demon (seeded pick if there are several)",
+      "else": "seeded pick of a Demon on the script"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "lunatic.minions",
+     "kind": "setup",
+     "when": "First night, 7 or more players",
+     "decides": "Which players are shown to the Lunatic as Minions",
+     "rule": "Seeded pick of as many other players as there are real Minions; any player can be picked.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "lunatic.bluffs",
+     "kind": "setup",
+     "when": "First night, 7 or more players",
+     "decides": "Which 3 bluffs the Lunatic is shown",
+     "rule": "A separate seeded draw by the BLUFFS procedure, so they may or may not match the Demon's.",
+     "uses": [
+      "BLUFFS",
+      "SEED"
+     ]
+    },
+    {
+     "id": "lunatic.wake",
+     "kind": "timing",
+     "when": "Each night",
+     "decides": "How the fake Demon ability is played out",
+     "rule": "The app wakes the Lunatic whenever that Demon would wake and accepts the same choices and once-per-game uses, with no effect. Any information or wake pattern that Demon would have is produced for the Lunatic.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "lunatic.fakeinfo",
+     "kind": "info-choice",
+     "when": "Each night, if the Demon imitated gives information or a follow-up choice",
+     "decides": "What the Lunatic is shown",
+     "rule": "Show what the real ability would show if the Lunatic's earlier choices had happened; anything that depends on chance uses its own seeded draw.",
+     "uses": [
+      "SEED"
+     ]
+    },
+    {
+     "id": "lunatic.report",
+     "kind": "info-choice",
+     "when": "First night and each night",
+     "decides": "What the real Demon is told",
+     "rule": "The Demon is shown who the Lunatic is on the first night, then each night the Lunatic's choices.",
+     "tree": {
+      "if": "there are several Demons",
+      "then": "every living Demon is told",
+      "else": "the Demon is told"
+     },
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "lunatic.false",
+     "kind": "malfunction",
+     "when": "If the Lunatic is drunk or poisoned",
+     "decides": "What the Demon is told about the Lunatic's choices",
+     "rule": "The Demon is shown a seeded pick of the same number of living players, which may include the true ones.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drunk",
+   "status": "automated",
+   "points": [
+    {
+     "id": "drunk.townsfolk",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Which Townsfolk the Drunk thinks they are",
+     "rule": "Seeded pick among the Townsfolk on the script that are not in play; it is left out of the Demon bluffs.",
+     "uses": [
+      "PICK",
+      "BLUFFS"
+     ]
+    },
+    {
+     "id": "drunk.setupmods",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Whether the pretend Townsfolk's setup effects apply",
+     "rule": "Its setup modifiers and extra setup steps do not apply unless a jinx or another entry says so; choices that only shape what the Drunk sees are seeded as for the real character.",
+     "uses": [
+      "BAG",
+      "SEED"
+     ]
+    },
+    {
+     "id": "drunk.act",
+     "kind": "timing",
+     "when": "Each night and day",
+     "decides": "How the pretend ability is played out",
+     "rule": "The app wakes the Drunk, offers the same buttons and tracks once-per-game uses exactly as for the real character, but nothing they choose has any effect."
+    },
+    {
+     "id": "drunk.false",
+     "kind": "malfunction",
+     "when": "Whenever the pretend ability would give information",
+     "decides": "What the Drunk is told",
+     "rule": "Use that character's own malfunction point. A Vortox does not force it to be false, because the Drunk is not a Townsfolk.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tinker",
+   "status": "automated",
+   "points": [
+    {
+     "id": "tinker.night",
+     "kind": "might",
+     "when": "Each night except the first",
+     "decides": "Whether the Tinker dies tonight",
+     "rule": "Seeded at 1/8, resolved at the Tinker's night-sheet slot.",
+     "tree": {
+      "if": "the Tinker is alive, sober, healthy and 4 or more players are alive",
+      "then": "die on a 1/8 draw",
+      "else": "nothing happens"
+     },
+     "uses": [
+      "MIGHT",
+      "DEATH"
+     ]
+    },
+    {
+     "id": "tinker.day",
+     "kind": "might",
+     "when": "Each day, when nominations close",
+     "decides": "Whether the Tinker dies during the day",
+     "rule": "Seeded at 1/12, announced after the day's execution is resolved.",
+     "tree": {
+      "if": "the Tinker is alive, sober, healthy and 4 or more players are alive",
+      "then": "die on a 1/12 draw",
+      "else": "nothing happens"
+     },
+     "uses": [
+      "MIGHT",
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recluse",
+   "status": "automated",
+   "points": [
+    {
+     "id": "recluse.register",
+     "kind": "registration",
+     "when": "Each time an ability checks the Recluse's alignment, type or character, alive or dead",
+     "decides": "Whether the Recluse registers as evil, and as a Minion or Demon",
+     "rule": "A seeded draw for each check; if they misregister, a seeded pick of a Minion or Demon on the script. An entry that states its own rule for the Recluse overrides this.",
+     "tree": {
+      "if": "the Recluse is drunk or poisoned",
+      "then": "they register truly as a good Outsider",
+      "else": "draw at 1/2"
+     },
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "recluse.paired",
+     "kind": "registration",
+     "when": "When one check asks both alignment and character",
+     "decides": "Whether the answers can disagree",
+     "rule": "No: one draw per check sets both, so a Recluse who registers as a Minion or Demon also registers as evil.",
+     "uses": [
+      "REGISTER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "golem",
+   "status": "automated",
+   "points": [
+    {
+     "id": "golem.register",
+     "kind": "registration",
+     "when": "When the Golem nominates the Recluse",
+     "decides": "Whether the Recluse counts as the Demon",
+     "rule": "Draw registration; if the Recluse registers as the Demon they survive.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "golem.death",
+     "kind": "timing",
+     "when": "When the Golem nominates",
+     "decides": "When the nominee dies and the nomination is used",
+     "rule": "The app uses up the nomination at once and, unless the nominee registers as the Demon, kills them before the vote, which still happens.",
+     "tree": {
+      "if": "the Golem is drunk or poisoned",
+      "then": "the nomination is used and nobody dies from it",
+      "else": {
+       "if": "the nominee is the Demon",
+       "then": "nothing happens",
+       "else": "the nominee dies at once"
+      }
+     },
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sweetheart",
+   "status": "automated",
+   "points": [
+    {
+     "id": "sweetheart.drunk",
+     "kind": "st-pick",
+     "when": "The moment the Sweetheart dies",
+     "decides": "Which player becomes drunk",
+     "rule": "Seeded pick among all other living players; it lasts for the rest of the game.",
+     "tree": {
+      "if": "the Sweetheart was drunk or poisoned when they died",
+      "then": "nobody becomes drunk",
+      "else": "seeded pick of one other living player"
+     },
+     "uses": [
+      "PICK",
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plaguedoctor",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "plaguedoctor.ability",
+     "kind": "st-pick",
+     "when": "When the Plague Doctor dies",
+     "decides": "Which Minion ability the Storyteller gains",
+     "rule": "Rule change: the game itself holds the ability, chosen by seeded pick among the Minions on the script that are not in play.",
+     "tree": {
+      "if": "the Plague Doctor was drunk or poisoned when they died",
+      "then": "nothing is gained",
+      "else": "seeded pick among not-in-play Minions, leaving out any whose setup or jinx cannot be carried out"
+     },
+     "uses": [
+      "PICK",
+      "DEATH"
+     ]
+    },
+    {
+     "id": "plaguedoctor.acts",
+     "kind": "st-pick",
+     "when": "Each time the gained ability needs a choice",
+     "decides": "Who the ability targets and when it is used",
+     "rule": "Every choice is a seeded pick among legal targets; a once-per-game ability fires on a seeded night from the next three. The holder counts as evil for winning and losing, and the ability cannot be made drunk or poisoned.",
+     "uses": [
+      "PICK",
+      "SEED"
+     ]
+    },
+    {
+     "id": "plaguedoctor.minion-jinx",
+     "kind": "st-pick",
+     "when": "When the ability is Fearmonger, Goblin, Scarlet Woman, Spy or Wraith",
+     "decides": "Which Minion gains it (jinx)",
+     "rule": "Seeded pick among living Minions, who keeps their own ability and learns the new one.",
+     "tree": {
+      "if": "no Minion is alive",
+      "then": "nothing is gained",
+      "else": "a seeded living Minion gains the ability"
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "plaguedoctor.baron-jinx",
+     "kind": "st-pick",
+     "when": "When the ability is Baron",
+     "decides": "Which players become Outsiders (jinx)",
+     "rule": "Two seeded living good Townsfolk become seeded not-in-play Outsiders, keeping their alignment; fewer if there are not enough of either.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "plaguedoctor.boomdandy-jinx",
+     "kind": "st-pick",
+     "when": "When the ability is Boomdandy",
+     "decides": "Which player becomes the Boomdandy (jinx)",
+     "rule": "Seeded pick of a living Minion, or of any living non-Demon player if there is none; they keep their alignment.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "plaguedoctor.eviltwin-jinx",
+     "kind": "st-pick",
+     "when": "When the ability is Evil Twin",
+     "decides": "Which player becomes the Evil Twin (jinx)",
+     "rule": "Seeded pick of a living Minion, or of any living non-Demon player if there is none, keeping their alignment; then pick the twin by the Evil Twin entry.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "plaguedoctor.marionette-jinx",
+     "kind": "st-pick",
+     "when": "When the ability is Marionette",
+     "decides": "Which neighbour becomes the Marionette (jinx)",
+     "rule": "Seeded pick among the Demon's living good neighbours; they become evil, keep seeing their old character and the Demon is told.",
+     "tree": {
+      "if": "the Demon has no good living neighbour",
+      "then": "nothing is gained",
+      "else": "seeded pick of one good neighbour"
+     },
+     "uses": [
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klutz",
+   "status": "automated",
+   "points": [
+    {
+     "id": "klutz.choice",
+     "kind": "timing",
+     "when": "When the Klutz learns they died",
+     "decides": "When the public choice must be made",
+     "rule": "At once: on the dawn announcement or right after the execution, the game stops until the Klutz presses a living player's seat. Nothing else counts as the choice.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "klutz.register",
+     "kind": "registration",
+     "when": "When the choice is checked",
+     "decides": "Whether a chosen Spy or Recluse counts as evil",
+     "rule": "Draw registration for the chosen player.",
+     "tree": {
+      "if": "the Klutz is drunk or poisoned when choosing",
+      "then": "nothing happens",
+      "else": {
+       "if": "the chosen player registers as evil",
+       "then": "the Klutz's team loses",
+       "else": "nothing happens"
+      }
+     },
+     "uses": [
+      "REGISTER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moonchild",
+   "status": "automated",
+   "points": [
+    {
+     "id": "moonchild.choice",
+     "kind": "timing",
+     "when": "When the Moonchild learns they died",
+     "decides": "When the public choice must be made and when it takes effect",
+     "rule": "At once, with a button and before the game goes on. The target dies at the Moonchild's slot that night, or the next night if tonight's slot has passed.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "moonchild.register",
+     "kind": "registration",
+     "when": "That night",
+     "decides": "Whether a chosen Spy or Recluse counts as good",
+     "rule": "Draw registration when the kill resolves.",
+     "tree": {
+      "if": "the Moonchild is sober and healthy that night and the target registers as good",
+      "then": "the target dies unless protected",
+      "else": "nobody dies from the Moonchild"
+     },
+     "uses": [
+      "REGISTER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saint",
+   "status": "automated",
+   "points": []
+  },
+  {
+   "id": "barber",
+   "status": "automated",
+   "points": [
+    {
+     "id": "barber.demon",
+     "kind": "st-pick",
+     "when": "The night the Barber died today or tonight",
+     "decides": "Which Demon gets the choice when there are several",
+     "rule": "Seeded pick of one living Demon.",
+     "tree": {
+      "if": "the Barber was drunk or poisoned when they died",
+      "then": "nobody is offered a swap",
+      "else": {
+       "if": "there are several living Demons",
+       "then": "seeded pick of one of them",
+       "else": "offer the living Demon the choice"
+      }
+     },
+     "uses": [
+      "PICK",
+      "DEATH"
+     ]
+    },
+    {
+     "id": "barber.swap",
+     "kind": "timing",
+     "when": "After the Demon chooses",
+     "decides": "What the two swapped players are told and in what order",
+     "rule": "Both change at once, keeping their alignments, and are woken in seat order from the Demon to see the new character. A false self-image (Drunk, Lunatic, Marionette) moves with the character and only what it thinks it is gets shown.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "barber.setup",
+     "kind": "st-pick",
+     "when": "Same moment",
+     "decides": "Setup choices the swapped characters need",
+     "rule": "Run each new character's own entry for any choice it makes on arrival, with its usual seeded picks; bag modifiers are not applied.",
+     "uses": [
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hatter",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "hatter.order",
+     "kind": "timing",
+     "when": "The night the Hatter died today or tonight",
+     "decides": "Who chooses first, so two players cannot take the same character",
+     "rule": "Rule change: choices are made one at a time, Demon first and then Minions in seat order. A character already held or taken is not offered; keeping your own is allowed.",
+     "tree": {
+      "if": "the Hatter was drunk or poisoned when they died",
+      "then": "nobody may change",
+      "else": "each living Demon and Minion player chooses in turn"
+     },
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "hatter.setup",
+     "kind": "st-pick",
+     "when": "Same night",
+     "decides": "Setup choices the new characters need",
+     "rule": "Run each new character's own entry at once with its usual seeded picks; bag modifiers are not applied.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "hatter.legion",
+     "kind": "st-pick",
+     "when": "If a Demon chooses Legion, or Legion is in play",
+     "decides": "What happens (jinx)",
+     "rule": "If Legion is chosen, all evil players become Legion; if Legion is already in play the Hatter does nothing."
+    },
+    {
+     "id": "hatter.leviathan",
+     "kind": "timing",
+     "when": "After day 5",
+     "decides": "Whether Leviathan can be chosen (jinx)",
+     "rule": "Leviathan is not offered after day 5."
+    },
+    {
+     "id": "hatter.lilmonsta",
+     "kind": "st-pick",
+     "when": "If the Demon chooses Lil' Monsta",
+     "decides": "Which Minion the old Demon player becomes (jinx)",
+     "rule": "The Demon chooses the Minion character themselves; then the Lil' Monsta entry runs."
+    },
+    {
+     "id": "hatter.summoner",
+     "kind": "might",
+     "when": "If a Minion's choice creates a second living Demon through the Summoner",
+     "decides": "What \"deaths tonight are arbitrary\" means (jinx)",
+     "rule": "Use the Pit-Hag's arbitrary-deaths procedure.",
+     "uses": [
+      "MIGHT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mutant",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "mutant.madness",
+     "kind": "madness",
+     "when": "Whenever the Mutant takes a claim token",
+     "decides": "Whether the Mutant was mad about being an Outsider",
+     "rule": "Rule change: only taking an Outsider token counts, read from the claim log; talk and private chat never do.",
+     "tree": {
+      "if": "the Mutant is alive, sober, healthy and takes an Outsider token",
+      "then": "they are executed at once and the day ends",
+      "else": "nothing happens"
+     },
+     "uses": [
+      "MAD"
+     ]
+    },
+    {
+     "id": "mutant.might",
+     "kind": "might",
+     "when": "The moment an Outsider token is taken",
+     "decides": "Whether the \"might be executed\" happens",
+     "rule": "Always, immediately, as that day's execution. Outside the day, or after that day's execution, the token cannot be taken.",
+     "uses": [
+      "MIGHT",
+      "MAD",
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "politician",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "politician.score",
+     "kind": "rules-break",
+     "when": "When the game ends with the Politician's team losing",
+     "decides": "Who was \"most responsible\" for the loss",
+     "rule": "Rule change: each player on the losing team scores 2 for each nomination they made that executed a player of their own team, plus 1 for each vote they cast on such an execution. The Politician is most responsible if their score is above zero and the highest on the team.",
+     "tree": {
+      "if": "the Politician is drunk or poisoned when the game ends",
+      "then": "nothing happens",
+      "else": {
+       "if": "the Politician alone has the highest score and it is above 0",
+       "then": "they change alignment and win",
+       "else": {
+        "if": "they are tied for a highest score above 0",
+        "then": "seeded pick among the tied players; they win only if picked",
+        "else": "they lose with their team"
+       }
+      }
+     },
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "politician.register",
+     "kind": "registration",
+     "when": "When Legion or the Vizier checks the Politician",
+     "decides": "Whether the Politician registers as evil (jinx)",
+     "rule": "A seeded draw at 1/2 for each check.",
+     "uses": [
+      "REGISTER",
+      "MIGHT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zealot",
+   "status": "automated",
+   "points": [
+    {
+     "id": "zealot.vote",
+     "kind": "rules-break",
+     "when": "Each vote while 5 or more players live",
+     "decides": "Whether the Zealot must vote",
+     "rule": "The app raises the Zealot's hand automatically and it cannot be lowered.",
+     "tree": {
+      "if": "the Zealot is alive, sober, healthy and 5 or more players are alive",
+      "then": "their vote is cast on every nomination",
+      "else": "they vote freely"
+     }
+    },
+    {
+     "id": "zealot.register",
+     "kind": "registration",
+     "when": "When Legion or the Vizier checks the Zealot",
+     "decides": "Whether the Zealot registers as evil (jinx)",
+     "rule": "A seeded draw at 1/2 for each check.",
+     "uses": [
+      "REGISTER",
+      "MIGHT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "damsel",
+   "status": "automated",
+   "points": [
+    {
+     "id": "damsel.guess",
+     "kind": "free-form",
+     "when": "Each day",
+     "decides": "What counts as a Minion's guess",
+     "rule": "Only the Damsel guess button counts: it is public and names one player. The first guess by a Minion is the only one; presses by non-Minions do nothing and do not use it up.",
+     "tree": {
+      "if": "the Damsel is sober, healthy and alive and a Minion guesses them",
+      "then": "the Damsel's team loses",
+      "else": "nothing happens; a Minion's guess is still used"
+     }
+    },
+    {
+     "id": "damsel.register",
+     "kind": "registration",
+     "when": "When a guess is made",
+     "decides": "Whether a Spy or Recluse counts as a Minion guesser",
+     "rule": "Draw registration for the guesser.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "damsel.info",
+     "kind": "info-choice",
+     "when": "First night, or when a Damsel is created",
+     "decides": "When Minions are told a Damsel is in play",
+     "rule": "All Minions are told during Minion information, or at once if the Damsel appears later.",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "damsel.false",
+     "kind": "malfunction",
+     "when": "If the Damsel is drunk or poisoned when Minions would be told",
+     "decides": "Whether Minions are told",
+     "rule": "They are told anyway, because a Damsel is in play; only the guess fails while the Damsel is drunk or poisoned."
+    },
+    {
+     "id": "damsel.pithag",
+     "kind": "st-pick",
+     "when": "If the Pit-Hag creates a Damsel",
+     "decides": "Which player becomes the Damsel (jinx)",
+     "rule": "Seeded pick among all living good non-Demon players, the Pit-Hag's target included.",
+     "uses": [
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snitch",
+   "status": "automated",
+   "points": [
+    {
+     "id": "snitch.bluffs",
+     "kind": "info-choice",
+     "when": "First night, or when the Snitch is created",
+     "decides": "Which 3 bluffs each Minion gets",
+     "rule": "A separate BLUFFS draw for each Minion; Minions may overlap with each other and with the Demon.",
+     "uses": [
+      "BLUFFS",
+      "SEED"
+     ]
+    },
+    {
+     "id": "snitch.false",
+     "kind": "malfunction",
+     "when": "If the Snitch is drunk or poisoned at that moment",
+     "decides": "Which characters the Minions are shown",
+     "rule": "Each Minion gets 3 seeded good characters from the whole script, in play or not.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heretic",
+   "status": "automated",
+   "points": [
+    {
+     "id": "heretic.jinx",
+     "kind": "setup",
+     "when": "Setup and when characters change",
+     "decides": "Which of the Heretic and a jinxed character stays (jinxes: Baron, Godfather, Lleech, Pit-Hag, Spy, Widow)",
+     "rule": "Minions and the Demon are drawn first; if any of these is in play the Heretic is left out of the Outsider draw. Mid-game, the Heretic and those characters cannot be created while the other is in play.",
+     "uses": [
+      "BAG"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "puzzlemaster",
+   "status": "automated",
+   "points": [
+    {
+     "id": "puzzlemaster.drunk",
+     "kind": "st-pick",
+     "when": "Setup, or when the Puzzlemaster is created",
+     "decides": "Which player is drunk",
+     "rule": "Seeded pick among all other players; the drunkenness stays after the Puzzlemaster dies.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "puzzlemaster.guess",
+     "kind": "free-form",
+     "when": "Once per game, any day",
+     "decides": "What counts as the guess",
+     "rule": "Only the Puzzlemaster's guess button counts: it is private, names one player and is used once."
+    },
+    {
+     "id": "puzzlemaster.learn",
+     "kind": "info-choice",
+     "when": "When the guess is correct",
+     "decides": "Which Demon player is shown",
+     "rule": "Draw registration, then a seeded pick among players who register as a Demon.",
+     "uses": [
+      "PICK",
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "puzzlemaster.wrong",
+     "kind": "info-choice",
+     "when": "When the guess is wrong",
+     "decides": "Which false Demon player is shown",
+     "rule": "Seeded pick among all other players who are not a Demon; the app answers right and wrong guesses with the same screen.",
+     "uses": [
+      "FALSE",
+      "PICK"
+     ]
+    },
+    {
+     "id": "puzzlemaster.false",
+     "kind": "malfunction",
+     "when": "If the Puzzlemaster is drunk or poisoned when guessing",
+     "decides": "Which player is shown",
+     "rule": "Seeded pick among all other players, whether or not the guess was right.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mezepheles",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "mezepheles.word",
+     "kind": "st-pick",
+     "when": "First night",
+     "decides": "Which secret word the Mezepheles learns",
+     "rule": "Seeded pick from a published list of everyday words that are not game terms or player names.",
+     "uses": [
+      "SEED"
+     ]
+    },
+    {
+     "id": "mezepheles.said",
+     "kind": "free-form",
+     "when": "Any time after the word is learned",
+     "decides": "What counts as saying the word",
+     "rule": "Rule change: only the exact whole word typed in the app's public or private chat counts, ignoring capitals; spoken talk never does."
+    },
+    {
+     "id": "mezepheles.register",
+     "kind": "registration",
+     "when": "When the word is typed",
+     "decides": "Whether a Spy counts as good, or a Recluse as evil",
+     "rule": "Draw registration for the sender; only a sender who registers as good triggers the word.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "mezepheles.turn",
+     "kind": "timing",
+     "when": "That night",
+     "decides": "Whether the first good sender turns evil",
+     "rule": "Resolve it at the Mezepheles' night slot; the chance is spent either way.",
+     "tree": {
+      "if": "the Mezepheles is alive, sober and healthy at that slot",
+      "then": "the sender becomes evil and is told",
+      "else": "nobody turns"
+     },
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "mezepheles.false",
+     "kind": "malfunction",
+     "when": "If drunk or poisoned on the first night",
+     "decides": "Which word the Mezepheles is told",
+     "rule": "They are told a seeded word from the same list, and that word is the one the game watches for.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "godfather",
+   "status": "automated",
+   "points": [
+    {
+     "id": "godfather.bag",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Whether there is 1 fewer or 1 more Outsider",
+     "rule": "Seeded pick between -1 and +1.",
+     "tree": {
+      "if": "only one of the two is possible on this script and player count",
+      "then": "take that one",
+      "else": "seeded pick between -1 and +1"
+     },
+     "uses": [
+      "BAG"
+     ]
+    },
+    {
+     "id": "godfather.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which Outsider characters are shown",
+     "rule": "Show the character of every player who registers as an Outsider; the Drunk shows as the Drunk.",
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "godfather.register",
+     "kind": "registration",
+     "when": "First night and when a player dies by day",
+     "decides": "Whether a Spy counts as an Outsider, or a Recluse does not",
+     "rule": "Draw registration separately for each check.",
+     "tree": {
+      "if": "a player who registers as an Outsider died today",
+      "then": "wake the Godfather to choose",
+      "else": "no kill tonight"
+     },
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "godfather.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk or poisoned",
+     "decides": "Which Outsiders are shown",
+     "rule": "A seeded number from 0 to 2, then that many seeded Outsiders from the script.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poisoner",
+   "status": "automated",
+   "points": []
+  },
+  {
+   "id": "devilsadvocate",
+   "status": "automated",
+   "points": []
+  },
+  {
+   "id": "spy",
+   "status": "automated",
+   "points": [
+    {
+     "id": "spy.register",
+     "kind": "registration",
+     "when": "Each time an ability checks the Spy's alignment, type or character, alive or dead",
+     "decides": "Whether the Spy registers as good, and as a Townsfolk or Outsider",
+     "rule": "A seeded draw for each check; if they misregister, a seeded pick of a Townsfolk or Outsider on the script. An entry that states its own rule for the Spy overrides this.",
+     "tree": {
+      "if": "the Spy is drunk or poisoned",
+      "then": "they register truly as an evil Minion",
+      "else": "draw at 1/2"
+     },
+     "uses": [
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "spy.grimoire",
+     "kind": "info-choice",
+     "when": "Each night",
+     "decides": "What the Spy sees and for how long",
+     "rule": "The app shows the whole grimoire with all reminders, read-only, until the night timer ends. If the Magician is alive, the Demon and Magician tokens are removed (jinx)."
+    },
+    {
+     "id": "spy.false",
+     "kind": "malfunction",
+     "when": "Each night, if drunk or poisoned",
+     "decides": "What grimoire is shown",
+     "rule": "Show a grimoire with the characters shuffled between seats by a seeded draw, keeping the Spy's own token, and with no reminders.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harpy",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "harpy.madness",
+     "kind": "madness",
+     "when": "The day after the Harpy chooses",
+     "decides": "Whether the 1st player was mad that the 2nd is evil",
+     "rule": "Rule change: the 1st player must put an \"evil\" marker on the 2nd player's seat that day and keep it until the day ends.",
+     "uses": [
+      "MAD"
+     ]
+    },
+    {
+     "id": "harpy.might",
+     "kind": "might",
+     "when": "At dusk",
+     "decides": "Who dies if the madness was broken",
+     "rule": "Both the 1st and 2nd players die; protection applies to each separately.",
+     "tree": {
+      "if": "the Harpy is alive, sober and healthy and the marker was not kept",
+      "then": "both chosen players die",
+      "else": "nobody dies"
+     },
+     "uses": [
+      "MAD",
+      "MIGHT",
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "witch",
+   "status": "automated",
+   "points": [
+    {
+     "id": "witch.death",
+     "kind": "timing",
+     "when": "When the cursed player nominates",
+     "decides": "When the curse kills",
+     "rule": "At once, before any other nomination ability; the nomination and its vote still go ahead.",
+     "tree": {
+      "if": "the Witch is alive, sober and healthy and more than 3 players live",
+      "then": "the nominator dies",
+      "else": "nothing happens"
+     },
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cerenovus",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "cerenovus.madness",
+     "kind": "madness",
+     "when": "The day after the Cerenovus chooses",
+     "decides": "Whether the chosen player was mad they are that character",
+     "rule": "Rule change: they must take that character's token that day and then take no other. The Goblin may be chosen (jinx).",
+     "uses": [
+      "MAD"
+     ]
+    },
+    {
+     "id": "cerenovus.might",
+     "kind": "might",
+     "when": "At dusk",
+     "decides": "Whether the \"might be executed\" happens",
+     "rule": "Always: a player who broke the madness dies at dusk, and this is not the day's execution.",
+     "tree": {
+      "if": "the Cerenovus is alive, sober and healthy and the claim test failed",
+      "then": "the mad player dies at dusk",
+      "else": "nothing happens"
+     },
+     "uses": [
+      "MAD",
+      "MIGHT",
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fearmonger",
+   "status": "automated",
+   "points": []
+  },
+  {
+   "id": "pithag",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "pithag.new",
+     "kind": "st-pick",
+     "when": "When the Pit-Hag creates a character",
+     "decides": "Setup choices and false self-images of the new character",
+     "rule": "Run the new character's own entry at once with its usual seeded picks; alignment does not change and bag modifiers are not applied. A new Drunk, Lunatic or Marionette is shown a seeded stand-in as at setup.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "pithag.arbitrary",
+     "kind": "might",
+     "when": "Any night the Pit-Hag makes a Demon",
+     "decides": "Which deaths happen (\"arbitrary\")",
+     "rule": "Rule change: work out every death the normal rules would cause tonight, then keep or cancel each with its own seeded coin flip. No other deaths are added, and every living Demon stays a Demon.",
+     "uses": [
+      "SEED",
+      "DEATH"
+     ]
+    },
+    {
+     "id": "pithag.jinx",
+     "kind": "rules-break",
+     "when": "When the Pit-Hag chooses",
+     "decides": "Which characters cannot be made (jinxes)",
+     "rule": "Heretic cannot be made while the Pit-Hag is in play, and Leviathan cannot enter after day 5. A Damsel's player is picked by the Damsel entry."
+    }
+   ]
+  },
+  {
+   "id": "psychopath",
+   "status": "automated",
+   "points": [
+    {
+     "id": "psychopath.roshambo",
+     "kind": "rules-break",
+     "when": "When the Psychopath is executed",
+     "decides": "Who plays roshambo and how ties end",
+     "rule": "The Psychopath and the nominator each submit a throw in secret, shown together; ties are replayed. A missing throw is a seeded pick.",
+     "tree": {
+      "if": "the Psychopath is drunk or poisoned",
+      "then": "they die with no game",
+      "else": {
+       "if": "the Psychopath is babysitting Lil' Monsta",
+       "then": "they die (jinx)",
+       "else": "they die only if they lose"
+      }
+     },
+     "uses": [
+      "SEED",
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assassin",
+   "status": "automated",
+   "points": []
+  },
+  {
+   "id": "wizard",
+   "status": "rewrite",
+   "points": [
+    {
+     "id": "wizard.wish",
+     "kind": "free-form",
+     "when": "Once per game, any night or day",
+     "decides": "What can be wished",
+     "rule": "Rule change: the wish is chosen from a fixed menu: learn a player's character; make a player drunk until the next dusk; stop a player dying by execution tomorrow; or kill a player tonight.",
+     "uses": [
+      "FORM"
+     ]
+    },
+    {
+     "id": "wizard.grant",
+     "kind": "might",
+     "when": "When the wish is made",
+     "decides": "Whether the wish is granted",
+     "rule": "Always, unless the Wizard is drunk or poisoned; either way the wish is used up.",
+     "uses": [
+      "MIGHT"
+     ]
+    },
+    {
+     "id": "wizard.price",
+     "kind": "st-pick",
+     "when": "When the wish is granted",
+     "decides": "What the wish costs",
+     "rule": "Fixed per wish: learning tells the target that a Wizard looked at them; drunkenness tells the target they are drunk; protection makes the Wizard die if nominated and executed tomorrow; a kill announces the Wizard's player at dawn."
+    },
+    {
+     "id": "wizard.clue",
+     "kind": "info-choice",
+     "when": "Next dawn",
+     "decides": "What clue the town gets",
+     "rule": "The app announces that a Wizard's wish was granted and which of the four kinds it was, naming no one unless the price says so."
+    },
+    {
+     "id": "wizard.false",
+     "kind": "malfunction",
+     "when": "If drunk or poisoned when wishing",
+     "decides": "What the Wizard sees",
+     "rule": "Nothing happens and there is no price or clue; a knowledge wish shows a seeded character from the script.",
+     "uses": [
+      "FALSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "widow",
+   "status": "automated",
+   "points": [
+    {
+     "id": "widow.grimoire",
+     "kind": "info-choice",
+     "when": "1st night",
+     "decides": "What the Widow sees",
+     "rule": "The whole grimoire, read-only, before choosing. If the Magician is alive, the Demon and Magician tokens are removed (jinx)."
+    },
+    {
+     "id": "widow.know",
+     "kind": "st-pick",
+     "when": "1st night, after the Widow chooses",
+     "decides": "Which good player is told a Widow is in play",
+     "rule": "Seeded pick among players who register as good, other than the poisoned one.",
+     "tree": {
+      "if": "the Widow is sober and healthy",
+      "then": "a seeded good player is told",
+      "else": "nobody is poisoned or told"
+     },
+     "uses": [
+      "PICK",
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "widow.false",
+     "kind": "malfunction",
+     "when": "1st night, if drunk or poisoned",
+     "decides": "What grimoire is shown",
+     "rule": "Characters are shuffled between seats by a seeded draw, keeping the Widow's own token, with no reminders.",
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "widow.damsel",
+     "kind": "rules-break",
+     "when": "If a Damsel is in play",
+     "decides": "Whether the Damsel is poisoned (jinx)",
+     "rule": "Always, if a Widow is or has been in play."
+    }
+   ]
+  },
+  {
+   "id": "xaan",
+   "status": "automated",
+   "points": [
+    {
+     "id": "xaan.x",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "How many Outsiders there are, and so which night X is",
+     "rule": "Seeded pick from 1 up to 3, limited by the Outsiders on the script and the good seats; the bag takes exactly that many.",
+     "uses": [
+      "BAG",
+      "SEED"
+     ]
+    },
+    {
+     "id": "xaan.later",
+     "kind": "timing",
+     "when": "If a Xaan is created mid-game",
+     "decides": "What X is",
+     "rule": "X is the number of Outsiders in play when the Xaan is created, counted on the game's night numbers; if that night has passed, nothing happens.",
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marionette",
+   "status": "automated",
+   "points": [
+    {
+     "id": "marionette.seat",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Which side of the Demon the Marionette sits",
+     "rule": "Seeded pick of one of the Demon's two neighbouring seats; tokens are swapped to put the Marionette there.",
+     "uses": [
+      "PICK",
+      "BAG"
+     ]
+    },
+    {
+     "id": "marionette.image",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Which good character the Marionette thinks they are",
+     "rule": "Seeded pick among the Townsfolk on the script that are not in play; it is left out of the Demon bluffs.",
+     "uses": [
+      "PICK",
+      "BLUFFS"
+     ]
+    },
+    {
+     "id": "marionette.setupmods",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Whether the pretend character's setup effects apply",
+     "rule": "Only where a jinx or entry says so (a pretend Huntsman adds the Damsel, a pretend Balloonist may add an Outsider); other choices that shape what they see are seeded as for the real character.",
+     "uses": [
+      "BAG",
+      "SEED"
+     ]
+    },
+    {
+     "id": "marionette.false",
+     "kind": "malfunction",
+     "when": "Whenever the pretend ability would give information or act",
+     "decides": "What the Marionette is told",
+     "rule": "Use that character's own malfunction point; their choices have no effect.",
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "marionette.summoner",
+     "kind": "st-pick",
+     "when": "When the Summoner creates the Demon",
+     "decides": "Who becomes the Marionette (jinx)",
+     "rule": "Seeded pick among the new Demon's good living neighbours, shown a seeded stand-in and pointed out to the Demon.",
+     "tree": {
+      "if": "the new Demon has no good living neighbour",
+      "then": "no Marionette enters play",
+      "else": "seeded pick of one good neighbour"
+     },
+     "uses": [
+      "PICK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wraith",
+   "status": "automated",
+   "points": [
+    {
+     "id": "wraith.wake",
+     "kind": "timing",
+     "when": "Each night",
+     "decides": "Which wakes the Wraith shares",
+     "rule": "At every slot where an evil player is woken, the app offers the Wraith the choice to open their eyes and shows which seats are awake, not what they are told.",
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "summoner",
+   "status": "automated",
+   "points": [
+    {
+     "id": "summoner.bluffs",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "Which 3 bluffs the Summoner gets",
+     "rule": "One BLUFFS draw.",
+     "uses": [
+      "BLUFFS"
+     ]
+    },
+    {
+     "id": "summoner.false",
+     "kind": "malfunction",
+     "when": "First night, if drunk or poisoned",
+     "decides": "Which characters are shown as bluffs",
+     "rule": "Three seeded good characters from the whole script, in play or not.",
+     "uses": [
+      "FALSE"
+     ]
+    },
+    {
+     "id": "summoner.fail",
+     "kind": "timing",
+     "when": "3rd night",
+     "decides": "What happens if no Demon can be made",
+     "rule": "The Summoner has one chance; if they are dead, drunk or poisoned then, no Demon is ever made and good wins at dawn.",
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eviltwin",
+   "status": "automated",
+   "points": [
+    {
+     "id": "eviltwin.twin",
+     "kind": "setup",
+     "when": "Setup, or when an Evil Twin is created",
+     "decides": "Which opposing player is the good twin",
+     "rule": "Seeded pick among players who register as the opposite alignment to the Evil Twin.",
+     "uses": [
+      "PICK",
+      "REGISTER"
+     ]
+    },
+    {
+     "id": "eviltwin.show",
+     "kind": "info-choice",
+     "when": "First night",
+     "decides": "What each twin is shown",
+     "rule": "Each is shown the other's seat and true character; a Drunk or Marionette twin is shown to the other as what they really are."
+    },
+    {
+     "id": "eviltwin.retwin",
+     "kind": "st-pick",
+     "when": "If the twins come to share an alignment, or the twin stops being valid",
+     "decides": "Who the new twin is",
+     "rule": "Seeded pick of a new player of the opposing alignment; both are told.",
+     "uses": [
+      "PICK",
+      "DEATH"
+     ]
+    },
+    {
+     "id": "eviltwin.win",
+     "kind": "rules-break",
+     "when": "On an execution or a would-be good win",
+     "decides": "Whether the twin conditions apply",
+     "rule": "Checked automatically against the Evil Twin's state at that moment.",
+     "tree": {
+      "if": "the Evil Twin is alive, sober and healthy",
+      "then": "executing the good twin wins for evil, and good cannot win while both live",
+      "else": "neither condition applies"
+     }
+    }
+   ]
+  },
+  {
+   "id": "goblin",
+   "status": "automated",
+   "points": [
+    {
+     "id": "goblin.claim",
+     "kind": "free-form",
+     "when": "When the Goblin is nominated",
+     "decides": "What counts as claiming to be the Goblin",
+     "rule": "Only the Claim Goblin button, pressed publicly while the nomination is open, counts; anyone may press it.",
+     "tree": {
+      "if": "the real Goblin is sober and healthy, claimed, and is executed that day",
+      "then": "their team wins",
+      "else": "the game goes on"
+     }
+    }
+   ]
+  },
+  {
+   "id": "boomdandy",
+   "status": "automated",
+   "points": [
+    {
+     "id": "boomdandy.survivors",
+     "kind": "st-pick",
+     "when": "When the Boomdandy is executed",
+     "decides": "Which 3 players survive",
+     "rule": "Seeded pick of the 3, keeping a living Demon and at least one living good player among them.",
+     "tree": {
+      "if": "3 or fewer players are alive after the execution",
+      "then": "nobody else dies",
+      "else": {
+       "if": "a Demon is alive",
+       "then": "keep one Demon (seeded), one good player (seeded) and one other (seeded)",
+       "else": "keep one good player and two others (seeded)"
+      }
+     },
+     "uses": [
+      "PICK",
+      "DEATH"
+     ]
+    },
+    {
+     "id": "boomdandy.point",
+     "kind": "timing",
+     "when": "After the deaths",
+     "decides": "Who may point, and how ties are settled",
+     "rule": "The survivors each point with a button during a 10-second countdown, changeable until it ends. The player with most fingers dies; ties are a seeded pick among the tied.",
+     "uses": [
+      "PICK",
+      "SEED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mastermind",
+   "status": "automated",
+   "points": [
+    {
+     "id": "mastermind.extraday",
+     "kind": "timing",
+     "when": "When the Demon dies by execution",
+     "decides": "When the extra day happens and how it ends",
+     "rule": "The game goes on through one night and one more day, with the Demon's death announced as usual.",
+     "tree": {
+      "if": "the Mastermind is not alive, sober and healthy",
+      "then": "good wins at once",
+      "else": {
+       "if": "a player is executed the next day",
+       "then": "that player's team loses, even if they survive the execution",
+       "else": "good wins at dusk"
+      }
+     },
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scarletwoman",
+   "status": "automated",
+   "points": []
+  },
+  {
+   "id": "vizier",
+   "status": "automated",
+   "points": [
+    {
+     "id": "vizier.announce",
+     "kind": "info-choice",
+     "when": "First night, or when a Vizier is created",
+     "decides": "When the Vizier is made public",
+     "rule": "Announced at once to all players."
+    },
+    {
+     "id": "vizier.force",
+     "kind": "timing",
+     "when": "After a vote with at least one good voter",
+     "decides": "When the Vizier may force the execution",
+     "rule": "A button is open for 15 seconds after the tally closes and before the next nomination. With Fearmonger in play, the Vizier cannot use it on the Fearmonger's target (jinx).",
+     "uses": [
+      "DEATH"
+     ]
+    },
+    {
+     "id": "vizier.register",
+     "kind": "registration",
+     "when": "When a voter is checked for being good",
+     "decides": "Whether a Spy, Recluse, Politician or Zealot voter counts as good",
+     "rule": "Draw registration once per voter per vote.",
+     "uses": [
+      "REGISTER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "organgrinder",
+   "status": "automated",
+   "points": []
+  },
+  {
+   "id": "boffin",
+   "status": "automated",
+   "points": [
+    {
+     "id": "boffin.ability",
+     "kind": "st-pick",
+     "when": "Setup, or when the Boffin is created",
+     "decides": "Which good character's ability the Demon gets",
+     "rule": "Seeded pick among not-in-play good characters on the script, leaving out the Drunk, Heretic, Ogre and Politician (jinxes).",
+     "tree": {
+      "if": "no eligible character is left",
+      "then": "the Demon gets nothing",
+      "else": "seeded pick, and leave it out of the Demon bluffs"
+     },
+     "uses": [
+      "PICK",
+      "BLUFFS"
+     ]
+    },
+    {
+     "id": "boffin.setup",
+     "kind": "st-pick",
+     "when": "Same moment",
+     "decides": "Setup choices the granted ability needs",
+     "rule": "Run the granted character's own entry with its usual seeded picks; bag modifiers are not applied.",
+     "uses": [
+      "PICK"
+     ]
+    },
+    {
+     "id": "boffin.false",
+     "kind": "malfunction",
+     "when": "When the granted ability gives information",
+     "decides": "Whether the Demon's information is true",
+     "rule": "It is true while the Boffin is sober and healthy, even if the Demon is not. A drunk or poisoned Boffin removes the ability until they recover."
+    },
+    {
+     "id": "boffin.move",
+     "kind": "timing",
+     "when": "If a new player becomes the Demon",
+     "decides": "Which ability the new Demon gets",
+     "rule": "The same ability moves to the new Demon with a fresh set of uses, and both are told.",
+     "uses": [
+      "DEATH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baron",
+   "status": "automated",
+   "points": [
+    {
+     "id": "baron.bag",
+     "kind": "setup",
+     "when": "Setup",
+     "decides": "Which 2 extra Outsiders are added and which Townsfolk drop out",
+     "rule": "Two more Outsider slots, filled by BAG; if the script or table cannot hold both, add as many as fit.",
+     "uses": [
+      "BAG"
+     ]
+    }
+   ]
+  }
+ ]
+}
